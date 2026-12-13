@@ -1,810 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Narrative Dot Story</title>
-  <!-- Google fonts -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <!-- Add Perfectly Nineties font for quotes -->
-  <style>
-    @font-face {
-      font-family: 'Perfectly Nineties';
-      src: url('https://fonts.cdnfonts.com/css/perfectly-nineties') format('woff2');
-      font-weight: normal;
-      font-style: normal;
-    }
-  
-    body { 
-      margin: 0; 
-      font-family: 'Helvetica Neue', Arial, sans-serif;
-      background: white; 
-      overflow-x: hidden;
-      font-size: 20px;
-      text-rendering: optimizeLegibility;
-      line-height: 1.6;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe for a Good Joke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161616; --muted:#6b6b6b; --paper:#fbf8f1; --rule:#e4ded0;
+    --yellow:#ffd100; --serif:'Roboto',Arial,sans-serif; --sans:'Roboto',Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .col{max-width:680px;margin:0 auto;padding:0 24px}
+  .wide{max-width:1040px;margin:0 auto;padding:0 24px}
+  p{margin:0 0 1.2em}
+  a{color:inherit}
 
-    .full-width-container {
-      width: 100%;
-      margin: 0 auto;
-      padding: 2rem 0;
-    }
+  /* progress */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--yellow);z-index:50}
 
-    .content-container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
+  /* hero */
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  .kicker{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(48px,9vw,112px);line-height:.95;font-weight:900;letter-spacing:-.03em;margin:.3em 0 .35em}
+  h1 em{font-style:normal;color:#c9a400}
+  .dek{font-size:clamp(20px,2.4vw,26px);line-height:1.4;max-width:620px;color:#333;margin:0 0 1.6em}
+  .byline{font-family:var(--sans);font-size:14px;color:var(--muted)}
+  .byline a{color:var(--ink);font-weight:600}
+  .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
+  .hero-dots{position:absolute;inset:0;z-index:-1;opacity:.5}
 
-    @media (max-width: 768px) {
-      .content-container {
-        padding: 0 1rem;
-      }
-      
-      body {
-        font-size: 18px;
-      }
-    }
+  /* sections */
+  section{padding:64px 0}
+  h2{font-size:clamp(30px,4.4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 0 .6em}
+  .formula{font-family:var(--sans);font-weight:600;font-size:clamp(18px,2.6vw,26px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 32px}
+  .formula span{padding:0}
+  .formula span.eq{border:none;padding:0}
+  .formula span.hl{color:#c9a400}
 
-    h1, h2 {
-      margin: 2rem 0 1rem;
-      line-height: 1.3;
-    }
+  /* figures */
+  figure{margin:48px 0}
+  .fig-title{font-family:var(--sans);font-weight:600;font-size:18px;margin:0 0 4px}
+  .fig-sub{font-family:var(--sans);font-size:15px;color:var(--muted);margin:0 0 20px}
+  .fig-src{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:12px}
+  figure img{display:block;width:100%;height:auto}
+  .fig-title{font-weight:700}
+  .hist{display:flex;align-items:flex-end;gap:3px;height:240px;border-bottom:1px solid var(--ink)}
+  .hist div{flex:1;background:var(--yellow);position:relative}
+  .hist div:hover{background:#e0b800}
+  .hist div:hover::after{content:attr(data-n);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-family:var(--sans);font-size:12px;white-space:nowrap;padding-bottom:4px}
+  .hist-axis{position:relative;height:22px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+  .hist-axis span{position:absolute;transform:translateX(-50%);top:4px}
+  .hist-axis span:nth-child(1){left:0;transform:none}.hist-axis span:nth-child(2){left:50%}.hist-axis span:nth-child(3){right:0;left:auto;transform:none}
 
-    p {
-      margin: 1rem 0;
-    }
+  /* vote bar */
+  .votebar{display:flex;height:56px;border-radius:0;overflow:hidden;font-family:var(--sans)}
+  .votebar div{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:20px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .votebar .nf{background:#e4ded0}
+  .votebar .sf{background:#ffe99a}
+  .votebar .f{background:var(--yellow)}
+  .vote-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;font-family:var(--sans);font-size:14px;color:#444}
+  .vote-legend b{display:block;font-size:40px;font-weight:900;line-height:1.1;font-family:var(--serif);color:var(--ink)}
+  .vote-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 
-    .byline {
-      color: #666;
-      font-size: 0.9em;
-      margin: 0.5rem 0;
-    }
+  .pull{font-size:clamp(22px,2.8vw,28px);line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:40px 0}
 
-    .visualization-link {
-      display: inline-block;
-      margin: 2rem 0;
-      padding: 1rem 2rem;
-      background: #f0f0f0;
-      border-radius: 4px;
-      text-decoration: none;
-      color: #333;
-      font-weight: 500;
-      transition: background-color 0.3s ease;
-    }
+  .callout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0;font-family:var(--sans)}
+  .callout div{padding:0}
+  .callout .mark{font-family:var(--serif);font-size:56px;font-weight:900;line-height:1}
+  .callout .lo .mark{color:#c9c2b2}
+  .callout .mark{color:var(--yellow)}
+  .callout p{font-size:15px;margin:8px 0 0;color:#444}
 
-    .visualization-link:hover {
-      background: #e0e0e0;
-    }
+  /* ai2html wrapper */
+  .ai-wrap{padding:0}
+  .ai-wrap .g-artboard{overflow:visible !important}
+  .ai-wrap .g-aiPointText p{white-space:normal !important}
+  .ai-wrap .ai2html p{font-family:'Roboto',Arial,sans-serif !important}
+  .ai-wrap .ai2html p{font-family:var(--sans) !important}
 
-    blockquote {
-      margin: 2rem 0;
-      padding: 1rem;
-      border-left: 4px solid #ccc;
-      font-style: italic;
-      color: #444;
-    }
+  /* joke types */
+  .hint{font-family:var(--sans);font-size:15px;color:var(--muted)}
+  .ing{font-family:var(--sans);font-size:14px;font-weight:700;color:#b39200;margin:0 0 10px}
+  #typeList{margin:40px 0}
+  .type{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:18px 0;align-items:center}
+  .t-name b{display:block;font-size:19px}
+  .t-name span{font-family:var(--sans);font-size:14px;color:var(--muted);line-height:1.4;display:block}
+  .t-bar{display:flex;align-items:center;gap:10px}
+  .t-bar div{height:22px;background:var(--yellow)}
+  .t-bar em{font-style:normal;font-weight:900;font-size:22px}
+  .t-ex{grid-column:2;margin:0;font-style:italic;font-size:16px;color:#555}
+  @media (max-width:720px){.type{grid-template-columns:1fr}.t-ex{grid-column:1}}
+  #tooltip{position:fixed;pointer-events:none;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:14px;max-width:280px;display:none;z-index:60}
 
-    /* Responsive images */
-    img {
-      max-width: 100%;
-      height: auto;
-      margin: 1rem 0;
-    }
+  .quote{margin:40px 0;font-size:clamp(22px,2.8vw,28px);line-height:1.35;font-weight:700;letter-spacing:-.01em}
+  .totop{color:var(--ink);font-weight:600}
 
-    /* Mobile adjustments */
-    @media (max-width: 480px) {
-      .content-container {
-        padding: 0 1rem;
-      }
-      
-      h1 {
-        font-size: 1.8em;
-      }
-      
-      h2 {
-        font-size: 1.4em;
-      }
-      
-      .visualization-link {
-        display: block;
-        text-align: center;
-        margin: 1.5rem 0;
-        padding: 0.8rem 1.5rem;
-      }
-    }
+  /* bouncing smileys in the margins */
+  #smileys{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .smiley{position:absolute;width:64px;height:64px;animation:bounce var(--d) ease-in-out infinite alternate}
+  .smiley svg{width:100%;height:100%;animation:flip var(--f) linear infinite}
+  @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(var(--h))}}
+  @keyframes flip{to{transform:rotateY(360deg)}}
+  @media (max-width:1100px){#smileys{display:none}}
+  @media (prefers-reduced-motion:reduce){.smiley,.smiley svg{animation:none}}
+  section,header,footer{position:relative;z-index:1}
+  footer{padding:96px 0 120px}
+  .method{font-family:var(--sans);font-size:14px;color:var(--muted);line-height:1.6}
 
-    /* Scrolly styles */
-    .scrolly {
-      position: relative;
-      width: 100%;
-      z-index: 3;
-    }
-
-    .step {
-      margin-bottom: 80vh;
-      opacity: 0;
-      height: 0.5px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .step-content {
-      opacity: 1;
-      font-size: 1.25rem;
-      line-height: 1.5;
-      position: relative;
-      z-index: 3;
-    }
-
-    .overlay-box {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(255, 255, 255, 0.95);
-      padding: 1rem;
-      border-radius: 8px;
-      max-width: 600px;
-      max-height: 300px;
-      display: inline-block;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .overlay-box.visible {
-      opacity: 1;
-    }
-
-    #scroll-text {
-      font-size: 1.4rem;
-      font-weight: 400;
-      color: #111;
-      line-height: 1.6;
-      opacity: 0;
-      position: relative;
-      width: 100%;
-      height: auto;
-      background: transparent;
-      padding: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      transition: opacity 0.3s ease;
-    }
-
-    #scroll-text.visible {
-      opacity: 1;
-    }
-
-    canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: auto;
-    }
-
-    canvas.visible {
-      opacity: 1;
-    }
-
-    /* Rest of your existing styles... */
-  </style>
-  <script src="https://unpkg.com/intersection-observer@0.5.1/intersection-observer.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollama/3.2.0/scrollama.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.3.0/d3.min.js"></script>
+  @media (max-width:720px){
+    body{font-size:18px}
+    .callout{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
+<div id="progress"></div>
+<div id="smileys" aria-hidden="true"></div>
 
-  <!-- Contest explanation section -->
-  <div class="full-width-container">
-    <div class="content-container">
-      <p class="byline">14 April 2025</p>
-      <h1>Recipe for a good joke</h1>
-      <p class="byline">A Data-Driven Look Inside the New Yorker Caption Contest Laughter</p>
-      <p class="byline">By <a href="https://chilinhhovo.github.io/portfolio/">Chi Vo</a></p>
-      <p>One contest can get over 4,000 captions. Across 385 contests, that adds up to more than 2.3 million. And while people don’t always agree on what’s funny, the same ingredients keep showing up.</p> 
-      <h2> Funny = Brevity + Surprise + Truth </h2>
-      <p>Captions get sorted into “funny,” “somewhat funny,” and “not funny.” Most land somewhere in the middle. “Funny” is rare. The crowd’s a tough judge—and getting a laugh takes real skill.
-      </p>
-    </div>
+<div id="tooltip"></div>
+
+<header class="hero" id="top">
+  <canvas class="hero-dots" id="heroDots"></canvas>
+  <div class="col">
+    <div class="kicker">The New Yorker Caption Contest, by the numbers</div>
+    <h1>Recipe for a <em>good joke</em></h1>
+    <p class="dek">A data-driven look inside the New Yorker Caption Contest: 2.3 million captions, 385 contests, and the few lines that actually got a laugh.</p>
+    <p class="byline">By <a href="https://chilinhhovo.github.io/portfolio/">Chi Vo</a> · 14 April 2025</p>
   </div>
+  <div class="scroll-cue">Scroll ↓</div>
+</header>
 
-  <!-- Vote distribution visualization -->
-  <div class="full-width-container">
-    <div class="content-container">
-      <div class="visualization-container">
-        <!-- Generated by ai2html v0.121.1 - 2025-04-14 02:39 -->
-        <!-- ai file: template (2).ai -->
-  <style media="screen,print">
-          #g-template-_2_-box,
-          #g-template-_2_-box .g-artboard {
-      margin:0 auto;
-    }
-          #g-template-_2_-box p {
-      margin:0;
-    }
-          #g-template-_2_-box .g-aiAbs {
-      position:absolute;
-    }
-          #g-template-_2_-box .g-aiImg {
-      position:absolute;
-      top:0;
-      display:block;
-      width:100% !important;
-    }
-          #g-template-_2_-box .g-aiSymbol {
-      position: absolute;
-      box-sizing: border-box;
-    }
-          #g-template-_2_-box .g-aiPointText p { white-space: nowrap; }
-          #g-template-_2_-full {
-            position:relative;
-            overflow:hidden;
-          }
-          #g-template-_2_-full p {
-            font-weight:regular;
-            line-height:16px;
-            opacity:1;
-            letter-spacing:0em;
-            font-size:14px;
-            text-align:left;
-            color:rgb(0,0,0);
-            text-transform:none;
-            padding-bottom:0;
-            padding-top:0;
-            mix-blend-mode:normal;
-            font-style:normal;
-            height:auto;
-            position:static;
-          }
-          #g-template-_2_-full .g-pstyle0 {
-            font-weight:500;
-          }
-          #g-template-_2_-medium {
-            position:relative;
-            overflow:hidden;
-          }
-          #g-template-_2_-medium p {
-            font-weight:regular;
-            line-height:16px;
-            opacity:1;
-            letter-spacing:0em;
-            font-size:14px;
-            text-align:left;
-            color:rgb(0,0,0);
-            text-transform:none;
-            padding-bottom:0;
-            padding-top:0;
-            mix-blend-mode:normal;
-            font-style:normal;
-            height:auto;
-            position:static;
-          }
-          #g-template-_2_-medium .g-pstyle0 {
-            font-weight:500;
-          }
-          #g-template-_2_-mobile {
-      position:relative;
-      overflow:hidden;
-    }
-          #g-template-_2_-mobile p {
-      font-weight:regular;
-            line-height:16px;
-      opacity:1;
-      letter-spacing:0em;
-            font-size:14px;
-      text-align:left;
-      color:rgb(0,0,0);
-      text-transform:none;
-      padding-bottom:0;
-      padding-top:0;
-      mix-blend-mode:normal;
-      font-style:normal;
-      height:auto;
-      position:static;
-    }
-          #g-template-_2_-mobile .g-pstyle0 {
-      font-weight:500;
-    }
-          #g-template-_2_-mobile .g-pstyle1 {
-            font-weight:500;
-            text-align:center;
-          }
-  </style>
+<section>
+  <div class="col">
+    <h2>A very tough room</h2>
+    <div class="formula"><span class="hl">Funny</span><span class="eq">=</span><span>Brevity</span><span class="eq">+</span><span>Surprise</span><span class="eq">+</span><span>Truth</span></div>
+    <p>One contest can get over 4,000 captions. Across 385 contests, that adds up to more than 2.3 million. And while people don’t always agree on what’s funny, the same ingredients keep showing up.</p>
+    <p>Captions get sorted into “funny,” “somewhat funny,” and “not funny.” Most land somewhere in the middle. “Funny” is rare. The crowd’s a tough judge—and getting a laugh takes real skill.</p>
 
-        <div id="g-template-_2_-box" class="ai2html ai2html-responsive">
-          <!-- Artboard: full -->
-          <div id="g-template-_2_-full" class="g-artboard" style="width:700px; height:425px;" data-aspect-ratio="1.647" data-min-width="700">
-            <div style=""></div>
-            <img id="g-template-_2_-full-img" class="g-template-_2_-full-img g-aiImg" alt="" src="template-_2_-full.png"/>
-            <div id="g-ai0-1" class="g-ai2html-settings g-aiAbs" style="top:3.2941%;left:10.1471%;width:12.1429%;">
-              <p class="g-pstyle0">Out of all the votes, 72% were voted unfunny </p>
-            </div>
-            <div id="g-ai0-2" class="g-ai2html-settings g-aiAbs" style="top:67.7647%;left:82.3933%;width:12.1429%;">
-              <p class="g-pstyle0">8% were &lsquo;funny&rsquo; votes </p>
-            </div>
-            <div id="g-ai0-3" class="g-ai2html-settings g-aiAbs" style="top:76.7059%;left:10.1471%;width:12.1429%;">
-              <p class="g-pstyle0">20% were &lsquo;somewhat funny&rsquo; votes </p>
-            </div>
-          </div>
-
-          <!-- Artboard: medium -->
-          <div id="g-template-_2_-medium" class="g-artboard" style="width:490px; height:350px;" data-aspect-ratio="1.4" data-min-width="490" data-max-width="699">
-            <div style=""></div>
-            <img id="g-template-_2_-medium-img" class="g-template-_2_-medium-img g-aiImg" alt="" src="template-_2_-medium.png"/>
-            <div id="g-ai1-1" class="g-ai2html-settings g-aiAbs" style="top:10.2857%;left:4.3551%;width:17.3469%;">
-        <p class="g-pstyle0">Out of all the votes, 72% were voted unfunny </p>
+    <figure>
+      <p class="fig-title">How readers voted</p>
+      <p class="fig-sub">Share of all votes cast, by rating</p>
+      <div class="votebar" id="votebar">
+        <div class="nf" data-w="72">72%</div><div class="sf" data-w="20">20%</div><div class="f" data-w="8">8%</div>
       </div>
-            <div id="g-ai1-2" class="g-ai2html-settings g-aiAbs" style="top:66%;left:85.7272%;width:11.4286%;">
-        <p class="g-pstyle0">8% were &lsquo;funny&rsquo; votes </p>
+      <div class="vote-legend">
+        <div><b>72%</b><i style="background:#e4ded0"></i>voted “unfunny”</div>
+        <div><b>20%</b><i style="background:#ffe99a"></i>“somewhat funny”</div>
+        <div><b>8%</b><i style="background:var(--yellow)"></i>“funny”</div>
       </div>
-            <div id="g-ai1-3" class="g-ai2html-settings g-aiAbs" style="top:76.5714%;left:4.3551%;width:17.3469%;">
-        <p class="g-pstyle0">20% were &lsquo;somewhat funny&rsquo; votes </p>
-      </div>
-    </div>
-
-          <!-- Artboard: mobile -->
-          <div id="g-template-_2_-mobile" class="g-artboard" style="max-width: 375px;max-height: 561px" data-aspect-ratio="0.669" data-min-width="0" data-max-width="489">
-            <div style="padding: 0 0 149.5467% 0;"></div>
-            <img id="g-template-_2_-mobile-img" class="g-template-_2_-mobile-img g-aiImg" alt="" src="template-_2_-mobile.png"/>
-            <div id="g-ai2-1" class="g-ai2html-settings g-aiAbs" style="top:2.4964%;left:12.4906%;width:80.2667%;">
-              <p class="g-pstyle0">Out of all the votes, 72% were voted unfunny </p>
-            </div>
-            <div id="g-ai2-2" class="g-ai2html-settings g-aiAbs" style="top:57.2397%;left:51.424%;margin-left:-41.8667%;width:83.7333%;">
-              <p class="g-pstyle1">20% were &lsquo;somewhat funny&rsquo; votes </p>
-            </div>
-            <div id="g-ai2-3" class="g-ai2html-settings g-aiAbs" style="top:80.7775%;left:49.7333%;margin-left:-42%;width:84%;">
-              <p class="g-pstyle1">8% were &lsquo;funny&rsquo; votes </p>
-            </div>
-          </div>
-        </div>
-
-        <script type="text/javascript">
-          (function (containerId, opts) {
-            var nameSpace = opts.namespace || '';
-            var containers = findContainers(containerId);
-            containers.forEach(resize);
-
-            function resize(container) {
-              var onResize = throttle(update, 200);
-              var waiting = !!window.IntersectionObserver;
-              var observer;
-              update();
-
-              document.addEventListener('DOMContentLoaded', update);
-              window.addEventListener('resize', onResize);
-
-              // NYT Scoop-specific code
-              if (opts.setup) {
-                opts.setup(container).on('cleanup', cleanup);
-              }
-
-              function cleanup() {
-                document.removeEventListener('DOMContentLoaded', update);
-                window.removeEventListener('resize', onResize);
-                if (observer) observer.disconnect();
-              }
-
-              function update() {
-                var artboards = selectChildren('.' + nameSpace + 'artboard[data-min-width]', container),
-                    width = Math.round(container.getBoundingClientRect().width);
-
-                // Set artboard visibility based on container width
-                artboards.forEach(function(el) {
-                  var minwidth = el.getAttribute('data-min-width'),
-                      maxwidth = el.getAttribute('data-max-width');
-                  if (+minwidth <= width && (+maxwidth >= width || maxwidth === null)) {
-                    if (!waiting) {
-                      selectChildren('.' + nameSpace + 'aiImg', el).forEach(updateImgSrc);
-                      selectChildren('video', el).forEach(updateVideoSrc);
-                    }
-                    el.style.display = 'block';
-                  } else {
-                    el.style.display = 'none';
-                  }
-                });
-
-                // Initialize lazy loading on first call
-                if (waiting && !observer) {
-                  if (elementInView(container)) {
-                    waiting = false;
-                    update();
-                  } else {
-                    observer = new IntersectionObserver(onIntersectionChange, {rootMargin: "800px"});
-                    observer.observe(container);
-                  }
-                }
-              }
-
-              function onIntersectionChange(entries) {
-                // There may be multiple entries relating to the same container
-                // (captured at different times)
-                var isIntersecting = entries.reduce(function(memo, entry) {
-                  return memo || entry.isIntersecting;
-                }, false);
-                if (isIntersecting) {
-                  waiting = false;
-                  // update: don't remove -- we need the observer to trigger an update
-                  // when a hidden map becomes visible after user interaction
-                  // (e.g. when an accordion menu or tab opens)
-                  // observer.disconnect();
-                  // observer = null;
-                  update();
-                }
-              }
-            }
-
-            function findContainers(id) {
-              // support duplicate ids on the page
-              return selectChildren('.ai2html-responsive', document).filter(function(el) {
-                if (el.getAttribute('id') != id) return false;
-                if (el.classList.contains('ai2html-resizer')) return false;
-                el.classList.add('ai2html-resizer');
-                return true;
-              });
-            }
-
-            // Replace blank placeholder image with actual image
-            function updateImgSrc(img) {
-              var src = img.getAttribute('data-src');
-              if (src && img.getAttribute('src') != src) {
-                img.setAttribute('src', src);
-              }
-            }
-
-            function updateVideoSrc(el) {
-              var src = el.getAttribute('data-src');
-              if (src && !el.hasAttribute('src')) {
-                el.setAttribute('src', src);
-              }
-            }
-
-            function elementInView(el) {
-              var bounds = el.getBoundingClientRect();
-              return bounds.top < window.innerHeight && bounds.bottom > 0;
-            }
-
-            function selectChildren(selector, parent) {
-              return parent ? Array.prototype.slice.call(parent.querySelectorAll(selector)) : [];
-            }
-
-            // based on underscore.js
-            function throttle(func, wait) {
-              var timeout = null, previous = 0;
-              function run() {
-                  previous = Date.now();
-                  timeout = null;
-                  func();
-              }
-              return function() {
-                var remaining = wait - (Date.now() - previous);
-                if (remaining <= 0 || remaining > wait) {
-                  clearTimeout(timeout);
-                  run();
-                } else if (!timeout) {
-                  timeout = setTimeout(run, remaining);
-                }
-              };
-            }
-          })("g-template-_2_-box", {namespace: "g-", setup: window.setupInteractive || window.getComponent});
-        </script>
-        <!-- End ai2html - 2025-04-14 02:39 -->
-      </div>
-    </div>
+    </figure>
   </div>
+</section>
 
-  <!-- Analysis section -->
-  <div class="full-width-container">
-    <div class="content-container">
-      <p>Two million captions later, and here’s the punchline: most barely get a laugh. The majority hover just above “not funny,” with only a tiny handful hitting that sweet spot of genuinely funny. The curve drops off fast—like a joke that doesn’t land. Turns out, making people laugh is hard. Even in a contest built for humor, the average caption earns more sighs than smiles.</p>
-    </div>
+<section>
+  <div class="col">
+    <h2>Funnier captions might not get more love</h2>
+    <p>Two million captions later, and here’s the punchline: most barely get a laugh. The majority hover just above “not funny,” with only a tiny handful hitting that sweet spot of genuinely funny. The curve drops off fast—like a joke that doesn’t land.</p>
+    <figure>
+      <p class="fig-title">Average funniness score per caption</p>
+      <p class="fig-sub">Number of captions by average score (1 = not funny, 2 = somewhat funny, 3 = funny)</p>
+      <div class="hist" id="hist"></div>
+      <div class="hist-axis"><span>1.0</span><span>1.5</span><span>2.0</span></div>
+    </figure>
+    <p class="pull">Turns out, making people laugh is hard. Even in a contest built for humor, the average caption earns more sighs than smiles.</p>
   </div>
-  <!-- Score visualization section -->
-  <div class="full-width-container">
-    <div class="content-container">
-      <div class="visualization-container">
-        <!-- Generated by ai2html v0.121.1 - 2025-04-14 11:37 -->
-        <!-- ai file: mean_score.ai -->
-        <style media="screen,print">
-          #g-mean_score-box ,
-          #g-mean_score-box .g-artboard {
-            margin:0 auto;
-          }
-          #g-mean_score-box p {
-            margin:0;
-          }
-          #g-mean_score-box .g-aiAbs {
-            position:absolute;
-          }
-          #g-mean_score-box .g-aiImg {
-            position:absolute;
-            top:0;
-            display:block;
-            width:100% !important;
-          }
-          #g-mean_score-box .g-aiSymbol {
-            position: absolute;
-            box-sizing: border-box;
-          }
-          #g-mean_score-box .g-aiPointText p { white-space: nowrap; }
-          #g-mean_score-full {
-            position:relative;
-            overflow:hidden;
-          }
-          #g-mean_score-full p {
-            font-weight:regular;
-            line-height:14px;
-            opacity:1;
-            letter-spacing:0em;
-            font-size:12px;
-            text-align:left;
-            color:rgb(0,0,0);
-            text-transform:none;
-            padding-bottom:0;
-            padding-top:0;
-            mix-blend-mode:normal;
-            font-style:normal;
-            height:auto;
-            position:static;
-          }
-          #g-mean_score-full .g-pstyle0 {
-            font-weight:500;
-            line-height:25px;
-            font-size:21px;
-          }
-          #g-mean_score-full .g-pstyle1 {
-            font-weight:500;
-          }
-          #g-mean_score-medium {
-            position:relative;
-            overflow:hidden;
-          }
-          #g-mean_score-medium p {
-            font-weight:regular;
-            line-height:14px;
-            opacity:1;
-            letter-spacing:0em;
-            font-size:12px;
-            text-align:left;
-            color:rgb(0,0,0);
-            text-transform:none;
-            padding-bottom:0;
-            padding-top:0;
-            mix-blend-mode:normal;
-            font-style:normal;
-            height:auto;
-            position:static;
-          }
-          #g-mean_score-medium .g-pstyle0 {
-            font-weight:500;
-            line-height:25px;
-            font-size:21px;
-          }
-          #g-mean_score-medium .g-pstyle1 {
-            font-weight:500;
-          }
-          #g-mean_score-mobile {
-            position:relative;
-            overflow:hidden;
-          }
-          #g-mean_score-mobile p {
-            font-weight:regular;
-            line-height:14px;
-            opacity:1;
-            letter-spacing:0em;
-            font-size:12px;
-            text-align:left;
-            color:rgb(0,0,0);
-            text-transform:none;
-            padding-bottom:0;
-            padding-top:0;
-            mix-blend-mode:normal;
-            font-style:normal;
-            height:auto;
-            position:static;
-          }
-          #g-mean_score-mobile .g-pstyle0 {
-            font-weight:500;
-            line-height:22px;
-            font-size:18px;
-          }
-          #g-mean_score-mobile .g-pstyle1 {
-            font-weight:500;
-          }
-        </style>
+</section>
 
-        <div id="g-mean_score-box" class="ai2html ai2html-responsive">
-          <!-- Artboard: full -->
-          <div id="g-mean_score-full" class="g-artboard" style="width:700px; height:425px;" data-aspect-ratio="1.647" data-min-width="700">
-            <div style=""></div>
-            <img id="g-mean_score-full-img" class="g-mean_score-full-img g-aiImg" alt="" src="mean_score-full.png"/>
-            <div id="g-ai0-1" class="g-ai2html-settings g-aiAbs" style="top:2.1176%;left:11.8805%;width:63.7143%;">
-              <p class="g-pstyle0">Funnier Captions Might Not Get More Love</p>
-            </div>
-            <div id="g-ai0-2" class="g-ai2html-settings g-aiAbs" style="top:7.7647%;left:11.8805%;width:63.7143%;">
-              <p class="g-pstyle1">Being funny does not equate to getting more funny votes</p>
-            </div>
-          </div>
-
-          <!-- Artboard: medium -->
-          <div id="g-mean_score-medium" class="g-artboard" style="width:490px; height:365px;" data-aspect-ratio="1.342" data-min-width="490" data-max-width="699">
-            <div style=""></div>
-            <img id="g-mean_score-medium-img" class="g-mean_score-medium-img g-aiImg" alt="" src="mean_score-medium.png"/>
-            <div id="g-ai1-1" class="g-ai2html-settings g-aiAbs" style="top:2.7397%;left:5.0334%;width:91.0204%;">
-              <p class="g-pstyle0">Funnier Captions Might Not Get More Love</p>
-            </div>
-            <div id="g-ai1-2" class="g-ai2html-settings g-aiAbs" style="top:9.3151%;left:5.0334%;width:91.0204%;">
-              <p class="g-pstyle1">Being funny does not equate to getting more funny votes</p>
-            </div>
-          </div>
-
-          <!-- Artboard: mobile -->
-          <div id="g-mean_score-mobile" class="g-artboard" style="max-width: 375px;max-height: 338px" data-aspect-ratio="1.11" data-min-width="0" data-max-width="489">
-            <div style="padding: 0 0 90.08% 0;"></div>
-            <img id="g-mean_score-mobile-img" class="g-mean_score-mobile-img g-aiImg" alt="" src="mean_score-mobile.png"/>
-            <div id="g-ai2-1" class="g-ai2html-settings g-aiAbs" style="top:5.3286%;left:2.4436%;width:118.9333%;">
-              <p class="g-pstyle0">Funnier Captions Might Not Get More Love</p>
-            </div>
-            <div id="g-ai2-2" class="g-ai2html-settings g-aiAbs" style="top:12.4334%;left:2.4436%;width:118.9333%;">
-              <p class="g-pstyle1">Being funny does not equate to getting more funny votes</p>
-            </div>
-          </div>
-        </div>
-
-        <script type="text/javascript">
-          (function (containerId, opts) {
-            var nameSpace = opts.namespace || '';
-            var containers = findContainers(containerId);
-            containers.forEach(resize);
-
-            function resize(container) {
-              var onResize = throttle(update, 200);
-              var waiting = !!window.IntersectionObserver;
-              var observer;
-              update();
-
-              document.addEventListener('DOMContentLoaded', update);
-              window.addEventListener('resize', onResize);
-
-              // NYT Scoop-specific code
-              if (opts.setup) {
-                opts.setup(container).on('cleanup', cleanup);
-              }
-
-              function cleanup() {
-                document.removeEventListener('DOMContentLoaded', update);
-                window.removeEventListener('resize', onResize);
-                if (observer) observer.disconnect();
-              }
-
-              function update() {
-                var artboards = selectChildren('.' + nameSpace + 'artboard[data-min-width]', container),
-                    width = Math.round(container.getBoundingClientRect().width);
-
-                // Set artboard visibility based on container width
-                artboards.forEach(function(el) {
-                  var minwidth = el.getAttribute('data-min-width'),
-                      maxwidth = el.getAttribute('data-max-width');
-                  if (+minwidth <= width && (+maxwidth >= width || maxwidth === null)) {
-                    if (!waiting) {
-                      selectChildren('.' + nameSpace + 'aiImg', el).forEach(updateImgSrc);
-                      selectChildren('video', el).forEach(updateVideoSrc);
-                    }
-                    el.style.display = 'block';
-                  } else {
-                    el.style.display = 'none';
-                  }
-                });
-
-                // Initialize lazy loading on first call
-                if (waiting && !observer) {
-                  if (elementInView(container)) {
-                    waiting = false;
-                    update();
-                  } else {
-                    observer = new IntersectionObserver(onIntersectionChange, {rootMargin: "800px"});
-                    observer.observe(container);
-                  }
-                }
-              }
-
-              function onIntersectionChange(entries) {
-                // There may be multiple entries relating to the same container
-                // (captured at different times)
-                var isIntersecting = entries.reduce(function(memo, entry) {
-                  return memo || entry.isIntersecting;
-                }, false);
-                if (isIntersecting) {
-                  waiting = false;
-                  // update: don't remove -- we need the observer to trigger an update
-                  // when a hidden map becomes visible after user interaction
-                  // (e.g. when an accordion menu or tab opens)
-                  // observer.disconnect();
-                  // observer = null;
-                  update();
-                }
-              }
-            }
-
-            function findContainers(id) {
-              // support duplicate ids on the page
-              return selectChildren('.ai2html-responsive', document).filter(function(el) {
-                if (el.getAttribute('id') != id) return false;
-                if (el.classList.contains('ai2html-resizer')) return false;
-                el.classList.add('ai2html-resizer');
-                return true;
-              });
-            }
-
-            // Replace blank placeholder image with actual image
-            function updateImgSrc(img) {
-              var src = img.getAttribute('data-src');
-              if (src && img.getAttribute('src') != src) {
-                img.setAttribute('src', src);
-              }
-            }
-
-            function updateVideoSrc(el) {
-              var src = el.getAttribute('data-src');
-              if (src && !el.hasAttribute('src')) {
-                el.setAttribute('src', src);
-              }
-            }
-
-            function elementInView(el) {
-              var bounds = el.getBoundingClientRect();
-              return bounds.top < window.innerHeight && bounds.bottom > 0;
-            }
-
-            function selectChildren(selector, parent) {
-              return parent ? Array.prototype.slice.call(parent.querySelectorAll(selector)) : [];
-            }
-
-            // based on underscore.js
-            function throttle(func, wait) {
-              var timeout = null, previous = 0;
-              function run() {
-                  previous = Date.now();
-                  timeout = null;
-                  func();
-              }
-              return function() {
-                var remaining = wait - (Date.now() - previous);
-                if (remaining <= 0 || remaining > wait) {
-                  clearTimeout(timeout);
-                  run();
-                } else if (!timeout) {
-                  timeout = setTimeout(run, remaining);
-                }
-              };
-            }
-          })("g-mean_score-box", {namespace: "g-", setup: window.setupInteractive || window.getComponent});
-        </script>
-        <!-- End ai2html - 2025-04-14 11:37 -->
-      </div>
-    </div>
+<section>
+  <div class="col">
+    <p class="ing">Ingredient one · Brevity</p>
+    <h2>Humor has a character limit</h2>
+    <p>Shorter captions tended to score higher on funniness, with the sweet spot around 50 characters. Being brief helps—but it doesn’t always mean it’s funny.</p>
   </div>
-  <div class="full-width-container">
-    <div class="content-container">
-      <p>When we looked at caption structure, punctuation told a quiet story. Captions ending in question marks tended to score lower than those that ended with a period, or nothing at all. The best jokes, it turns out, don’t ask. They declare. </p>
-    </div>
-    </div>
-  </div>
-
-  <div class="full-width-container">
-
+  <div class="col" style="max-width:748px">
+    <figure class="ai-wrap">
+      <p class="fig-title">Funniness vs. caption length</p>
+      <p class="fig-sub">Each dot is a caption. Further right = funnier, further down = longer.</p>
 <!-- Generated by ai2html v0.121.1 - 2025-04-18 00:38 -->
 <!-- ai file: captionlenght.ai -->
 <style media="screen,print">
@@ -988,10 +365,10 @@
 <div style=""></div>
 		<img id="g-captionlenght-full-img" class="g-captionlenght-full-img g-aiImg" alt="" src="captionlenght-full.jpg"/>
 		<div id="g-ai0-1" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:1.262%;margin-top:-16.2px;left:2.5144%;width:293px;">
-			<p class="g-pstyle0">Humor Has a Word Limit</p>
+			
 		</div>
 		<div id="g-ai0-2" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:2.722%;margin-top:-14px;left:2.6572%;width:685px;">
-			<p class="g-pstyle1">The longer the caption, the lower the laughs&mdash;brevity may be comedy's best friend</p>
+			
 		</div>
 		<div id="g-ai0-3" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:4.8676%;margin-top:-12.7px;left:11.2771%;width:95px;">
 			<p class="g-pstyle2">Not funny</p>
@@ -1044,51 +421,51 @@
 		</div>
 		<div id="g-ai0-19" class="g-Layer_6 g-aiAbs" style="top:57.038%;left:47.1429%;width:48.5714%;">
 			<p class="g-pstyle5">Monkeys don't breed well in captivity...yea right.</p>
-			<p class="g-pstyle5">50,9,3,Would this be more fun if we got a barrel?</p>
-			<p class="g-pstyle5">79,17,17,What's wrong?</p>
-			<p class="g-pstyle5">56,13,8,Are you sure they're all mine?</p>
-			<p class="g-pstyle5">46,11,2,I told you they&rsquo;d get bored watching &lsquo;Planet of the Apes&rsquo; again.</p>
-			<p class="g-pstyle5">36,5,1,Pre-typing research I presume.</p>
-			<p class="g-pstyle5">38,7,2,They need to get back to the typewriters and come up with a catchier title.</p>
-			<p class="g-pstyle5">47,11,4,Consider this the last time I give you my Costco card.</p>
-			<p class="g-pstyle5">53,18,5,I think the extermination worked. Do you see any ants?</p>
-			<p class="g-pstyle5">43,10,2,Is it possible to get all this fun back into the barrel?</p>
-			<p class="g-pstyle5">37,7,1,This is the last time we open our house for a political convention.</p>
-			<p class="g-pstyle5">29,3,0,Wrong Barrel</p>
-			<p class="g-pstyle5">45,2,3,They were more fun when they could fit in the barrel.</p>
-			<p class="g-pstyle5">35,7,1,Did you forget to pick up bananas again?</p>
-			<p class="g-pstyle5">38,7,1,Ms. Goodall didn't say anything about TV time</p>
-			<p class="g-pstyle5">44,8,3,Left the lid off the barrel again did ya'?</p>
-			<p class="g-pstyle5">56,17,8,Without the barrel it all seems rather pointless.</p>
-			<p class="g-pstyle5">44,3,0,By tomorrow night we will be living outside of Phoenix in the Primate Relocation Program.</p>
-			<p class="g-pstyle5">37,5,1,Cage Freed?</p>
-			<p class="g-pstyle5">34,1,1,I say it should be Booth and they should be cats</p>
-			<p class="g-pstyle5">95,9,0,The salesman told me the missing one made the mistake of outpolling Bruce Willis for best actor</p>
-			<p class="g-pstyle5">40,6,4,Me Plaintiff. You Jane.</p>
-			<p class="g-pstyle5">69,19,13,It's not you...</p>
-			<p class="g-pstyle5">45,10,3,One day they'll evolve</p>
-			<p class="g-pstyle5">55,10,8,They were a lot more fun in the barrel</p>
-			<p class="g-pstyle5">36,6,1,That 11th monkey was probably not the best decision</p>
-			<p class="g-pstyle5">46,14,3,Did I mention that I've started an organ-grinder franchise?</p>
-			<p class="g-pstyle5">41,9,2,I think our barrel has sprung a leak.</p>
-			<p class="g-pstyle5">55,7,2,I'm in the mood for love.</p>
-			<p class="g-pstyle5">43,10,2,Do we have ANY bananas?</p>
-			<p class="g-pstyle5">32,3,1,So was more fun when they were in the barrel?</p>
-			<p class="g-pstyle5">36,4,1,I don't care what the surprise is. I'm [i]not[/i] opening my eyes.</p>
-			<p class="g-pstyle5">39,7,2,It doesn't get any more fun than this.</p>
-			<p class="g-pstyle5">63,22,10,I feel like you're not really listening.</p>
-			<p class="g-pstyle5">72,23,12,You and Costco are done.</p>
-			<p class="g-pstyle5">43,6,3,Did you pray for a barrel of monkey instead of money ?</p>
-			<p class="g-pstyle5">36,5,1,I thought they'd help me bring up the subject of a little monkey business.</p>
-			<p class="g-pstyle5">28,1,0,I should have married Chiquita Banana!</p>
-			<p class="g-pstyle5">60,30,6,It's not a good idea to open the attachments in your spam folder</p>
-			<p class="g-pstyle5">35,1,0,Which one of them's Mickey's?</p>
-			<p class="g-pstyle5">37,8,0,This isn't quite what I meant by 'adopt'</p>
-			<p class="g-pstyle5">31,0,0,Where did you even get these monkeys Steve?</p>
-			<p class="g-pstyle5">58,20,7,It was buy one get ten free.</p>
-			<p class="g-pstyle5">58,18,5,It still beats having kids.</p>
-			<p class="g-pstyle5">44,14,3,Let&rsquo;s reconsider our &ldquo;Chimp-of-the-Month Club&rdquo; membership.</p>
-			<p class="g-pstyle5">39,7,1,Blame PETA; they broke the barrel".</p>
+			<p class="g-pstyle5">Would this be more fun if we got a barrel?</p>
+			<p class="g-pstyle5">What's wrong?</p>
+			<p class="g-pstyle5">Are you sure they're all mine?</p>
+			<p class="g-pstyle5">I told you they&rsquo;d get bored watching &lsquo;Planet of the Apes&rsquo; again.</p>
+			<p class="g-pstyle5">Pre-typing research I presume.</p>
+			<p class="g-pstyle5">They need to get back to the typewriters and come up with a catchier title.</p>
+			<p class="g-pstyle5">Consider this the last time I give you my Costco card.</p>
+			<p class="g-pstyle5">I think the extermination worked. Do you see any ants?</p>
+			<p class="g-pstyle5">Is it possible to get all this fun back into the barrel?</p>
+			<p class="g-pstyle5">This is the last time we open our house for a political convention.</p>
+			<p class="g-pstyle5">Wrong Barrel</p>
+			<p class="g-pstyle5">They were more fun when they could fit in the barrel.</p>
+			<p class="g-pstyle5">Did you forget to pick up bananas again?</p>
+			<p class="g-pstyle5">Ms. Goodall didn't say anything about TV time</p>
+			<p class="g-pstyle5">Left the lid off the barrel again did ya'?</p>
+			<p class="g-pstyle5">Without the barrel it all seems rather pointless.</p>
+			<p class="g-pstyle5">By tomorrow night we will be living outside of Phoenix in the Primate Relocation Program.</p>
+			<p class="g-pstyle5">Cage Freed?</p>
+			<p class="g-pstyle5">I say it should be Booth and they should be cats</p>
+			<p class="g-pstyle5">The salesman told me the missing one made the mistake of outpolling Bruce Willis for best actor</p>
+			<p class="g-pstyle5">Me Plaintiff. You Jane.</p>
+			<p class="g-pstyle5">It's not you...</p>
+			<p class="g-pstyle5">One day they'll evolve</p>
+			<p class="g-pstyle5">They were a lot more fun in the barrel</p>
+			<p class="g-pstyle5">That 11th monkey was probably not the best decision</p>
+			<p class="g-pstyle5">Did I mention that I've started an organ-grinder franchise?</p>
+			<p class="g-pstyle5">I think our barrel has sprung a leak.</p>
+			<p class="g-pstyle5">I'm in the mood for love.</p>
+			<p class="g-pstyle5">Do we have ANY bananas?</p>
+			<p class="g-pstyle5">So was more fun when they were in the barrel?</p>
+			<p class="g-pstyle5">I don't care what the surprise is. I'm [i]not[/i] opening my eyes.</p>
+			<p class="g-pstyle5">It doesn't get any more fun than this.</p>
+			<p class="g-pstyle5">I feel like you're not really listening.</p>
+			<p class="g-pstyle5">You and Costco are done.</p>
+			<p class="g-pstyle5">Did you pray for a barrel of monkey instead of money ?</p>
+			<p class="g-pstyle5">I thought they'd help me bring up the subject of a little monkey business.</p>
+			<p class="g-pstyle5">I should have married Chiquita Banana!</p>
+			<p class="g-pstyle5">It's not a good idea to open the attachments in your spam folder</p>
+			<p class="g-pstyle5">Which one of them's Mickey's?</p>
+			<p class="g-pstyle5">This isn't quite what I meant by 'adopt'</p>
+			<p class="g-pstyle5">Where did you even get these monkeys Steve?</p>
+			<p class="g-pstyle5">It was buy one get ten free.</p>
+			<p class="g-pstyle5">It still beats having kids.</p>
+			<p class="g-pstyle5">Let&rsquo;s reconsider our &ldquo;Chimp-of-the-Month Club&rdquo; membership.</p>
+			<p class="g-pstyle5">Blame PETA; they broke the barrel".</p>
 		</div>
 	</div>
 
@@ -1097,10 +474,10 @@
 <div style=""></div>
 		<img id="g-captionlenght-medium-img" class="g-captionlenght-medium-img g-aiImg" alt="" src="captionlenght-medium.jpg"/>
 		<div id="g-ai1-1" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:1.4589%;margin-top:-16.2px;left:3.2858%;width:293px;">
-			<p class="g-pstyle0">Humor Has a Word Limit</p>
+			
 		</div>
 		<div id="g-ai1-2" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:3.5638%;margin-top:-24.8px;left:3.4899%;width:375px;">
-			<p class="g-pstyle1">The longer the caption, the lower the laughs</p>
+			
 			<p class="g-pstyle1">&mdash;brevity may be comedy's best friend</p>
 		</div>
 		<div id="g-ai1-3" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:6.3395%;margin-top:-12.4px;left:3.2858%;width:89px;">
@@ -1151,51 +528,51 @@
 		</div>
 		<div id="g-ai1-18" class="g-Layer_6 g-aiAbs" style="top:57.1911%;left:30.0023%;width:65.7143%;">
 			<p class="g-pstyle5">Monkeys don't breed well in captivity...yea right.</p>
-			<p class="g-pstyle5">50,9,3,Would this be more fun if we got a barrel?</p>
-			<p class="g-pstyle5">79,17,17,What's wrong?</p>
-			<p class="g-pstyle5">56,13,8,Are you sure they're all mine?</p>
-			<p class="g-pstyle5">46,11,2,I told you they&rsquo;d get bored watching &lsquo;Planet of the Apes&rsquo; again.</p>
-			<p class="g-pstyle5">36,5,1,Pre-typing research I presume.</p>
-			<p class="g-pstyle5">38,7,2,They need to get back to the typewriters and come up with a catchier title.</p>
-			<p class="g-pstyle5">47,11,4,Consider this the last time I give you my Costco card.</p>
-			<p class="g-pstyle5">53,18,5,I think the extermination worked. Do you see any ants?</p>
-			<p class="g-pstyle5">43,10,2,Is it possible to get all this fun back into the barrel?</p>
-			<p class="g-pstyle5">37,7,1,This is the last time we open our house for a political convention.</p>
-			<p class="g-pstyle5">29,3,0,Wrong Barrel</p>
-			<p class="g-pstyle5">45,2,3,They were more fun when they could fit in the barrel.</p>
-			<p class="g-pstyle5">35,7,1,Did you forget to pick up bananas again?</p>
-			<p class="g-pstyle5">38,7,1,Ms. Goodall didn't say anything about TV time</p>
-			<p class="g-pstyle5">44,8,3,Left the lid off the barrel again did ya'?</p>
-			<p class="g-pstyle5">56,17,8,Without the barrel it all seems rather pointless.</p>
-			<p class="g-pstyle5">44,3,0,By tomorrow night we will be living outside of Phoenix in the Primate Relocation Program.</p>
-			<p class="g-pstyle5">37,5,1,Cage Freed?</p>
-			<p class="g-pstyle5">34,1,1,I say it should be Booth and they should be cats</p>
-			<p class="g-pstyle5">95,9,0,The salesman told me the missing one made the mistake of outpolling Bruce Willis for best actor</p>
-			<p class="g-pstyle5">40,6,4,Me Plaintiff. You Jane.</p>
-			<p class="g-pstyle5">69,19,13,It's not you...</p>
-			<p class="g-pstyle5">45,10,3,One day they'll evolve</p>
-			<p class="g-pstyle5">55,10,8,They were a lot more fun in the barrel</p>
-			<p class="g-pstyle5">36,6,1,That 11th monkey was probably not the best decision</p>
-			<p class="g-pstyle5">46,14,3,Did I mention that I've started an organ-grinder franchise?</p>
-			<p class="g-pstyle5">41,9,2,I think our barrel has sprung a leak.</p>
-			<p class="g-pstyle5">55,7,2,I'm in the mood for love.</p>
-			<p class="g-pstyle5">43,10,2,Do we have ANY bananas?</p>
-			<p class="g-pstyle5">32,3,1,So was more fun when they were in the barrel?</p>
-			<p class="g-pstyle5">36,4,1,I don't care what the surprise is. I'm [i]not[/i] opening my eyes.</p>
-			<p class="g-pstyle5">39,7,2,It doesn't get any more fun than this.</p>
-			<p class="g-pstyle5">63,22,10,I feel like you're not really listening.</p>
-			<p class="g-pstyle5">72,23,12,You and Costco are done.</p>
-			<p class="g-pstyle5">43,6,3,Did you pray for a barrel of monkey instead of money ?</p>
-			<p class="g-pstyle5">36,5,1,I thought they'd help me bring up the subject of a little monkey business.</p>
-			<p class="g-pstyle5">28,1,0,I should have married Chiquita Banana!</p>
-			<p class="g-pstyle5">60,30,6,It's not a good idea to open the attachments in your spam folder</p>
-			<p class="g-pstyle5">35,1,0,Which one of them's Mickey's?</p>
-			<p class="g-pstyle5">37,8,0,This isn't quite what I meant by 'adopt'</p>
-			<p class="g-pstyle5">31,0,0,Where did you even get these monkeys Steve?</p>
-			<p class="g-pstyle5">58,20,7,It was buy one get ten free.</p>
-			<p class="g-pstyle5">58,18,5,It still beats having kids.</p>
-			<p class="g-pstyle5">44,14,3,Let&rsquo;s reconsider our &ldquo;Chimp-of-the-Month Club&rdquo; membership.</p>
-			<p class="g-pstyle5">39,7,1,Blame PETA; they broke the barrel".</p>
+			<p class="g-pstyle5">Would this be more fun if we got a barrel?</p>
+			<p class="g-pstyle5">What's wrong?</p>
+			<p class="g-pstyle5">Are you sure they're all mine?</p>
+			<p class="g-pstyle5">I told you they&rsquo;d get bored watching &lsquo;Planet of the Apes&rsquo; again.</p>
+			<p class="g-pstyle5">Pre-typing research I presume.</p>
+			<p class="g-pstyle5">They need to get back to the typewriters and come up with a catchier title.</p>
+			<p class="g-pstyle5">Consider this the last time I give you my Costco card.</p>
+			<p class="g-pstyle5">I think the extermination worked. Do you see any ants?</p>
+			<p class="g-pstyle5">Is it possible to get all this fun back into the barrel?</p>
+			<p class="g-pstyle5">This is the last time we open our house for a political convention.</p>
+			<p class="g-pstyle5">Wrong Barrel</p>
+			<p class="g-pstyle5">They were more fun when they could fit in the barrel.</p>
+			<p class="g-pstyle5">Did you forget to pick up bananas again?</p>
+			<p class="g-pstyle5">Ms. Goodall didn't say anything about TV time</p>
+			<p class="g-pstyle5">Left the lid off the barrel again did ya'?</p>
+			<p class="g-pstyle5">Without the barrel it all seems rather pointless.</p>
+			<p class="g-pstyle5">By tomorrow night we will be living outside of Phoenix in the Primate Relocation Program.</p>
+			<p class="g-pstyle5">Cage Freed?</p>
+			<p class="g-pstyle5">I say it should be Booth and they should be cats</p>
+			<p class="g-pstyle5">The salesman told me the missing one made the mistake of outpolling Bruce Willis for best actor</p>
+			<p class="g-pstyle5">Me Plaintiff. You Jane.</p>
+			<p class="g-pstyle5">It's not you...</p>
+			<p class="g-pstyle5">One day they'll evolve</p>
+			<p class="g-pstyle5">They were a lot more fun in the barrel</p>
+			<p class="g-pstyle5">That 11th monkey was probably not the best decision</p>
+			<p class="g-pstyle5">Did I mention that I've started an organ-grinder franchise?</p>
+			<p class="g-pstyle5">I think our barrel has sprung a leak.</p>
+			<p class="g-pstyle5">I'm in the mood for love.</p>
+			<p class="g-pstyle5">Do we have ANY bananas?</p>
+			<p class="g-pstyle5">So was more fun when they were in the barrel?</p>
+			<p class="g-pstyle5">I don't care what the surprise is. I'm [i]not[/i] opening my eyes.</p>
+			<p class="g-pstyle5">It doesn't get any more fun than this.</p>
+			<p class="g-pstyle5">I feel like you're not really listening.</p>
+			<p class="g-pstyle5">You and Costco are done.</p>
+			<p class="g-pstyle5">Did you pray for a barrel of monkey instead of money ?</p>
+			<p class="g-pstyle5">I thought they'd help me bring up the subject of a little monkey business.</p>
+			<p class="g-pstyle5">I should have married Chiquita Banana!</p>
+			<p class="g-pstyle5">It's not a good idea to open the attachments in your spam folder</p>
+			<p class="g-pstyle5">Which one of them's Mickey's?</p>
+			<p class="g-pstyle5">This isn't quite what I meant by 'adopt'</p>
+			<p class="g-pstyle5">Where did you even get these monkeys Steve?</p>
+			<p class="g-pstyle5">It was buy one get ten free.</p>
+			<p class="g-pstyle5">It still beats having kids.</p>
+			<p class="g-pstyle5">Let&rsquo;s reconsider our &ldquo;Chimp-of-the-Month Club&rdquo; membership.</p>
+			<p class="g-pstyle5">Blame PETA; they broke the barrel".</p>
 		</div>
 	</div>
 
@@ -1204,10 +581,10 @@
 <div style="padding: 0 0 551.4133% 0;"></div>
 		<img id="g-captionlenght-mobile-img" class="g-captionlenght-mobile-img g-aiImg" alt="" src="captionlenght-mobile.jpg"/>
 		<div id="g-ai2-1" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:1.4618%;margin-top:-16.2px;left:2.5602%;width:293px;">
-			<p class="g-pstyle0">Humor Has a Word Limit</p>
+			
 		</div>
 		<div id="g-ai2-2" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:3.571%;margin-top:-24.8px;left:2.8268%;width:375px;">
-			<p class="g-pstyle1">The longer the caption, the lower the laughs</p>
+			
 			<p class="g-pstyle1">&mdash;brevity may be comedy's best friend</p>
 		</div>
 		<div id="g-ai2-3" class="g-Layer_3 g-aiAbs g-aiPointText" style="top:6.3771%;margin-top:-10.9px;left:2.2227%;width:83px;">
@@ -1249,51 +626,51 @@
 		</div>
 		<div id="g-ai2-15" class="g-Layer_6 g-aiAbs" style="top:48.5057%;left:26.8504%;width:67.7333%;">
 			<p class="g-pstyle4">Monkeys don't breed well in captivity...yea right.</p>
-			<p class="g-pstyle4">50,9,3,Would this be more fun if we got a barrel?</p>
-			<p class="g-pstyle4">79,17,17,What's wrong?</p>
-			<p class="g-pstyle4">56,13,8,Are you sure they're all mine?</p>
-			<p class="g-pstyle4">46,11,2,I told you they&rsquo;d get bored watching &lsquo;Planet of the Apes&rsquo; again.</p>
-			<p class="g-pstyle4">36,5,1,Pre-typing research I presume.</p>
-			<p class="g-pstyle4">38,7,2,They need to get back to the typewriters and come up with a catchier title.</p>
-			<p class="g-pstyle4">47,11,4,Consider this the last time I give you my Costco card.</p>
-			<p class="g-pstyle4">53,18,5,I think the extermination worked. Do you see any ants?</p>
-			<p class="g-pstyle4">43,10,2,Is it possible to get all this fun back into the barrel?</p>
-			<p class="g-pstyle4">37,7,1,This is the last time we open our house for a political convention.</p>
-			<p class="g-pstyle4">29,3,0,Wrong Barrel</p>
-			<p class="g-pstyle4">45,2,3,They were more fun when they could fit in the barrel.</p>
-			<p class="g-pstyle4">35,7,1,Did you forget to pick up bananas again?</p>
-			<p class="g-pstyle4">38,7,1,Ms. Goodall didn't say anything about TV time</p>
-			<p class="g-pstyle4">44,8,3,Left the lid off the barrel again did ya'?</p>
-			<p class="g-pstyle4">56,17,8,Without the barrel it all seems rather pointless.</p>
-			<p class="g-pstyle4">44,3,0,By tomorrow night we will be living outside of Phoenix in the Primate Relocation Program.</p>
-			<p class="g-pstyle4">37,5,1,Cage Freed?</p>
-			<p class="g-pstyle4">34,1,1,I say it should be Booth and they should be cats</p>
-			<p class="g-pstyle4">95,9,0,The salesman told me the missing one made the mistake of outpolling Bruce Willis for best actor</p>
-			<p class="g-pstyle4">40,6,4,Me Plaintiff. You Jane.</p>
-			<p class="g-pstyle4">69,19,13,It's not you...</p>
-			<p class="g-pstyle4">45,10,3,One day they'll evolve</p>
-			<p class="g-pstyle4">55,10,8,They were a lot more fun in the barrel</p>
-			<p class="g-pstyle4">36,6,1,That 11th monkey was probably not the best decision</p>
-			<p class="g-pstyle4">46,14,3,Did I mention that I've started an organ-grinder franchise?</p>
-			<p class="g-pstyle4">41,9,2,I think our barrel has sprung a leak.</p>
-			<p class="g-pstyle4">55,7,2,I'm in the mood for love.</p>
-			<p class="g-pstyle4">43,10,2,Do we have ANY bananas?</p>
-			<p class="g-pstyle4">32,3,1,So was more fun when they were in the barrel?</p>
-			<p class="g-pstyle4">36,4,1,I don't care what the surprise is. I'm [i]not[/i] opening my eyes.</p>
-			<p class="g-pstyle4">39,7,2,It doesn't get any more fun than this.</p>
-			<p class="g-pstyle4">63,22,10,I feel like you're not really listening.</p>
-			<p class="g-pstyle4">72,23,12,You and Costco are done.</p>
-			<p class="g-pstyle4">43,6,3,Did you pray for a barrel of monkey instead of money ?</p>
-			<p class="g-pstyle4">36,5,1,I thought they'd help me bring up the subject of a little monkey business.</p>
-			<p class="g-pstyle4">28,1,0,I should have married Chiquita Banana!</p>
-			<p class="g-pstyle4">60,30,6,It's not a good idea to open the attachments in your spam folder</p>
-			<p class="g-pstyle4">35,1,0,Which one of them's Mickey's?</p>
-			<p class="g-pstyle4">37,8,0,This isn't quite what I meant by 'adopt'</p>
-			<p class="g-pstyle4">31,0,0,Where did you even get these monkeys Steve?</p>
-			<p class="g-pstyle4">58,20,7,It was buy one get ten free.</p>
-			<p class="g-pstyle4">58,18,5,It still beats having kids.</p>
-			<p class="g-pstyle4">44,14,3,Let&rsquo;s reconsider our &ldquo;Chimp-of-the-Month Club&rdquo; membership.</p>
-			<p class="g-pstyle4">39,7,1,Blame PETA; they broke the barrel".</p>
+			<p class="g-pstyle4">Would this be more fun if we got a barrel?</p>
+			<p class="g-pstyle4">What's wrong?</p>
+			<p class="g-pstyle4">Are you sure they're all mine?</p>
+			<p class="g-pstyle4">I told you they&rsquo;d get bored watching &lsquo;Planet of the Apes&rsquo; again.</p>
+			<p class="g-pstyle4">Pre-typing research I presume.</p>
+			<p class="g-pstyle4">They need to get back to the typewriters and come up with a catchier title.</p>
+			<p class="g-pstyle4">Consider this the last time I give you my Costco card.</p>
+			<p class="g-pstyle4">I think the extermination worked. Do you see any ants?</p>
+			<p class="g-pstyle4">Is it possible to get all this fun back into the barrel?</p>
+			<p class="g-pstyle4">This is the last time we open our house for a political convention.</p>
+			<p class="g-pstyle4">Wrong Barrel</p>
+			<p class="g-pstyle4">They were more fun when they could fit in the barrel.</p>
+			<p class="g-pstyle4">Did you forget to pick up bananas again?</p>
+			<p class="g-pstyle4">Ms. Goodall didn't say anything about TV time</p>
+			<p class="g-pstyle4">Left the lid off the barrel again did ya'?</p>
+			<p class="g-pstyle4">Without the barrel it all seems rather pointless.</p>
+			<p class="g-pstyle4">By tomorrow night we will be living outside of Phoenix in the Primate Relocation Program.</p>
+			<p class="g-pstyle4">Cage Freed?</p>
+			<p class="g-pstyle4">I say it should be Booth and they should be cats</p>
+			<p class="g-pstyle4">The salesman told me the missing one made the mistake of outpolling Bruce Willis for best actor</p>
+			<p class="g-pstyle4">Me Plaintiff. You Jane.</p>
+			<p class="g-pstyle4">It's not you...</p>
+			<p class="g-pstyle4">One day they'll evolve</p>
+			<p class="g-pstyle4">They were a lot more fun in the barrel</p>
+			<p class="g-pstyle4">That 11th monkey was probably not the best decision</p>
+			<p class="g-pstyle4">Did I mention that I've started an organ-grinder franchise?</p>
+			<p class="g-pstyle4">I think our barrel has sprung a leak.</p>
+			<p class="g-pstyle4">I'm in the mood for love.</p>
+			<p class="g-pstyle4">Do we have ANY bananas?</p>
+			<p class="g-pstyle4">So was more fun when they were in the barrel?</p>
+			<p class="g-pstyle4">I don't care what the surprise is. I'm [i]not[/i] opening my eyes.</p>
+			<p class="g-pstyle4">It doesn't get any more fun than this.</p>
+			<p class="g-pstyle4">I feel like you're not really listening.</p>
+			<p class="g-pstyle4">You and Costco are done.</p>
+			<p class="g-pstyle4">Did you pray for a barrel of monkey instead of money ?</p>
+			<p class="g-pstyle4">I thought they'd help me bring up the subject of a little monkey business.</p>
+			<p class="g-pstyle4">I should have married Chiquita Banana!</p>
+			<p class="g-pstyle4">It's not a good idea to open the attachments in your spam folder</p>
+			<p class="g-pstyle4">Which one of them's Mickey's?</p>
+			<p class="g-pstyle4">This isn't quite what I meant by 'adopt'</p>
+			<p class="g-pstyle4">Where did you even get these monkeys Steve?</p>
+			<p class="g-pstyle4">It was buy one get ten free.</p>
+			<p class="g-pstyle4">It still beats having kids.</p>
+			<p class="g-pstyle4">Let&rsquo;s reconsider our &ldquo;Chimp-of-the-Month Club&rdquo; membership.</p>
+			<p class="g-pstyle4">Blame PETA; they broke the barrel".</p>
 		</div>
 	</div>
 
@@ -1429,236 +806,93 @@
 	})("g-captionlenght-box", {namespace: "g-", setup: window.setupInteractive || window.getComponent});
 </script>
 <!-- End ai2html - 2025-04-18 00:38 -->
-
+    </figure>
   </div>
+</section>
 
-    <div class="content-container">
-    <div class="full-width-container">
-      <div class="content-container">
-        <p>Shorter captions tended to score higher on funniness, with the sweet spot around 50 characters. Being brief helps—but it doesn’t always mean it’s funny.</p>
-        <p>To get a clearer picture of the humor landscape, we used a clustering algorithm to group captions by style.</p>
-        <p>With UMAP and sentence embeddings, we mapped every caption into a 2D humor space—each point is a caption, and each color represents a different flavor of funny.</p>
-      </div>
-    </div>
-
-  <div class="full-width-container">
-    <div class="content-container">
-      <a href="https://chilinhhovo.github.io/cluster_1/" class="visualization-link">Explore the UMAP Visualizationsection →</a>
+<section>
+  <div class="col">
+    <h2>The best jokes don’t ask. They declare.</h2>
+    <p>Brevity is also about confidence.</p>
+    <p>When we looked at caption structure, punctuation told a quiet story. Captions ending in question marks tended to score lower than those that ended with a period, or nothing at all.</p>
+    <div class="callout">
+      <div><div class="mark">.</div><p>Ending with a period, or nothing at all, tended to score higher.</p></div>
+      <div class="lo"><div class="mark">?</div><p>Ending with a question mark tended to score lower.</p></div>
     </div>
   </div>
-  
-  <script>
-    // Wait for DOM to be fully loaded
-    document.addEventListener("DOMContentLoaded", function() {
-      // First, ensure all required elements exist
-      const scrolly = document.querySelector(".scrolly");
-      const steps = document.querySelectorAll(".step");
-      const canvas = document.getElementById("viz");
-      const context = canvas.getContext("2d");
-      const tooltip = document.getElementById("tooltip");
-      const clusterLabel = document.getElementById("cluster-label");
-      const scrollText = document.getElementById("scroll-text");
-      const overlayBox = document.querySelector(".overlay-box");
-      
-      // Log for debugging
-      console.log("Scrolly element:", scrolly);
-      console.log("Number of steps:", steps.length);
-      
-      // Check if required elements exist
-      if (!scrolly) {
-        console.error("Scrolly container not found");
-        return;
-      }
-      
-      if (!steps.length) {
-        console.error("No step elements found");
-        return;
-      }
-      
-      if (!canvas) {
-        console.error("Canvas element not found");
-        return;
-      }
+</section>
 
-      const clusterNames = [
-        "Wry Observations", "Grim Irony", "Food & Death", "Playful Absurdity", "Satirical Bureaucracy",
-        "Urban Dread", "Medical Sarcasm", "Death Courtroom", "Anthropomorphic Chaos", "Legal Fatalism"
-      ];
-    
-      let dataFrames = [];
-      let dots = [];
-      let currentFrame = 0;
-      const dotSize = 8;
-    
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        drawDots(true);
-      }
-    
-      function drawDots(interp = false) {
-        if (!dots.length) return;
-        
-        context.clearRect(0, 0, canvas.width, canvas.height);
-        dots.forEach(dot => {
-          dot.x += (dot.tx - dot.x) * 0.2;
-          dot.y += (dot.ty - dot.y) * 0.2;
-          dot.opacity += (dot.tOpacity - dot.opacity) * 0.2;
-          dot.color = dot.highlight ? clusterColors[dot.cluster] : "#ccc";
-    
-          context.globalAlpha = dot.opacity;
-          context.fillStyle = dot.color;
-          context.fillRect(dot.x * canvas.width - dotSize / 2, dot.y * canvas.height - dotSize / 2, dotSize, dotSize);
-        });
-        context.globalAlpha = 1;
-        if (interp) requestAnimationFrame(() => drawDots(true));
-      }
-    
-      const clusterColors = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"];
-    
-      function updateFrame(index) {
-        currentFrame = index;
-        const targetDots = dataFrames[index];
-        
-        if (!targetDots) return;
-    
-        clusterLabel.textContent = (index >= 2 && index <= 11)
-          ? `Cluster ${index - 2}: ${clusterNames[index - 2]}`
-          : "";
-          
-        if (dots.length !== targetDots.length) {
-          dots = targetDots.map(d => ({
-            ...d,
-            x: d.x,
-            y: d.y,
-            tx: d.x,
-            ty: d.y,
-            opacity: d.highlight ? 1 : 0.3,
-            tOpacity: d.highlight ? 1 : 0.3,
-            highlight: d.highlight,
-            caption: d.caption,
-            cluster: d.cluster
-          }));
-        } else {
-          targetDots.forEach((d, i) => {
-            dots[i].tx = d.x;
-            dots[i].ty = d.y;
-            dots[i].tOpacity = d.highlight ? 1 : 0.3;
-            dots[i].highlight = d.highlight;
-            dots[i].caption = d.caption;
-            dots[i].cluster = d.cluster;
-          });
-        }
-    
-        drawDots(true);
-      }
-    
-      canvas.addEventListener("mousemove", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const mx = (e.clientX - rect.left) / canvas.width;
-        const my = (e.clientY - rect.top) / canvas.height;
-    
-        let found = false;
-        dots.forEach(dot => {
-          const dx = dot.x - mx;
-          const dy = dot.y - my;
-          if (Math.sqrt(dx * dx + dy * dy) < 0.01) {
-            tooltip.style.left = `${e.clientX + 10}px`;
-            tooltip.style.top = `${e.clientY + 10}px`;
-            tooltip.innerHTML = dot.caption;
-            tooltip.style.display = "block";
-            found = true;
-          }
-        });
-        if (!found) tooltip.style.display = "none";
-      });
+<section id="ingredients">
+  <div class="col">
+    <p class="ing">Ingredients two and three · Surprise and truth</p>
+    <h2>Something new, something true</h2>
+    <p>We’ve uncovered patterns in the data—and now, we turn to lived experience.</p>
+    <p>Stephen Turban, an entrepreneur turned stand-up comic in Vietnam, knows what it’s like to learn humor across cultures. Raised in the U.S., he now performs in Vietnamese—a language and culture he didn’t grow up with.</p>
+    <blockquote class="quote">“I'd say the biggest barrier for me when learning comedy in Vietnamese was less about language, and it was more about understanding the context of what everyone believes.”</blockquote>
+    <p>To be funny, he says, you need two things: something people haven’t thought of, and something they believe to be true. As a foreigner, the first is easy. The second is much harder.</p>
+    <blockquote class="quote">“There's a lot of things where I think I'm like, that's weird, but actually it's not quite true, because maybe everyone doesn't believe it.”</blockquote>
+    <p>He calls this “perspective-taking”—figuring out what an audience truly believes, then twisting that belief just enough to surprise them.</p>
+  </div>
+</section>
 
-      function setupScroll() {
-        console.log("Setting up scrollama...");
-        
-        const scroller = scrollama();
-        
-        try {
-          scroller
-            .setup({
-              step: ".step",
-              offset: 0.5,
-              parent: scrolly,
-              debug: true
-            })
-            .onStepEnter((response) => {
-              console.log("Step entered:", response);
-              const el = response.element;
-              const content = el.querySelector(".step-content")?.innerHTML || el.innerHTML;
-              
-              // Show scroll text, overlay box, and canvas when we reach the visualization section
-              if (el.dataset.frame === "0") {
-                scrollText.classList.add('visible');
-                overlayBox.classList.add('visible');
-                canvas.classList.add('visible');
-                resizeCanvas();
-              }
-              
-              scrollText.innerHTML = content;
-              updateFrame(+el.dataset.frame);
-            })
-            .onStepExit((response) => {
-              console.log("Step exited:", response);
-              // Hide scroll text, overlay box, and canvas when we leave the visualization section
-              if (response.direction === "up" && response.element.dataset.frame === "0") {
-                scrollText.classList.remove('visible');
-                overlayBox.classList.remove('visible');
-                canvas.classList.remove('visible');
-              }
-            });
-            
-          console.log("Scrollama setup complete");
-        } catch (error) {
-          console.error("Error setting up scrollama:", error);
-        }
-      }
-    
-      fetch("human_clusters_scroll_frames_v3_REBUILT.json")
-        .then(res => res.json())
-        .then(json => {
-          dataFrames = json;
-          console.log("Loaded", dataFrames.length, "frames");
-          resizeCanvas();
-          updateFrame(0);
-          setupScroll();
-        })
-        .catch(err => console.error("Failed to load JSON:", err));
-    
-      window.addEventListener("resize", () => {
-        resizeCanvas();
-        updateFrame(currentFrame);
-      });
-    });
-  </script>
-  <style>
-    /* Change this to adjust the padding between steps */
-    .step {
-      margin-bottom: 70vh;
-    }
-  </style>
+<section id="types">
+  <div class="col">
+        <h2>Six kinds of funny</h2>
+    <p>Turban also points to a classic technique: deliberate misdirection, or misunderstanding something on purpose to get a laugh. Suppose a 19-year-old student mentions that her boyfriend is five years older. The misdirected reply, he suggests, would be: “Wow, so what is it like dating a 14-year-old?”</p>
+    <p>It's unexpected. It's borderline wrong. But it's clear enough to make people laugh.</p>
+    <p>The winning captions do the same thing on paper. We took a random sample of 600 of the top captions and sorted each one by the kind of joke it tells. Two styles carry the contest: deadpan and wordplay, both forms of misdirection, make up nearly two-thirds of the best lines.</p>
+        <div id="typeList"></div>
+    <p>Even in our data, we saw this pattern: funny captions often break expectations, flirt with absurdity, and twist something real just enough to surprise. In the end, good comedy requires both structure and empathy.</p>
+  </div>
+</section>
 
-  <style>
-    .visualization-link {
-      display: inline-block;
-      margin: 2rem 0;
-      padding: 1rem 2rem;
-      background: #f0f0f0;
-      border-radius: 4px;
-      text-decoration: none;
-      color: #333;
-      font-weight: 500;
-      transition: background-color 0.3s ease;
-    }
+<footer>
+  <div class="col">
+    <p class="pull" style="margin-top:0">Good captions are short, surprising, and strike a shared truth. Great ones do all three in ten words or less.</p>
+    <p class="method"><b>Method.</b> Votes and captions from 385 New Yorker Caption Contests (over 2.3 million captions). Funniness score is the mean rating (1 = not funny, 2 = somewhat funny, 3 = funny). Joke types were hand-labeled for a random sample of 600 of the top captions by votes (2,623 unique captions in total), with 3 near-duplicate rewordings removed (597 labeled), so shares are accurate to roughly ±4 percentage points.</p>
+    <p class="method"><a href="#top" class="totop">Return to the start ↑</a></p>
+    <p class="method">By <a href="https://chilinhhovo.github.io/portfolio/">Chi Vo</a></p>
+  </div>
+</footer>
 
-    .visualization-link:hover {
-      background: #e0e0e0;
-    }
-  </style>
+<script>
+// progress bar
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 
+// vote bar animates when visible
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('div').forEach(d=>d.style.width=d.dataset.w+'%');o.disconnect()}}),{threshold:.5}).observe(document.getElementById('votebar'));
+
+// hero dots: 72/20/8 grid
+(function(){const c=document.getElementById('heroDots'),x=c.getContext('2d');function draw(){const r=devicePixelRatio||1;c.width=innerWidth*r;c.height=c.offsetHeight*r;x.scale(r,r);const s=22,cols=Math.ceil(innerWidth/s),rows=Math.ceil(c.offsetHeight/s);for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const v=Math.random();x.fillStyle=v<.08?'#ffd100':v<.28?'#ffe680':'#e4ded0';x.beginPath();x.arc(i*s+s/2,j*s+s/2,3,0,7);x.fill()}}draw();addEventListener('resize',draw)})();
+
+// histogram (bins of ~0.07 from 1.0 to 2.0, read off the original chart)
+(function(){const v=[208,423,637,503,278,129,57,29,13,7,4,2,1,1],h=document.getElementById('hist'),m=Math.max(...v);
+v.forEach(n=>{const d=document.createElement('div');d.style.height=Math.max(n/m*100,.6)+'%';d.dataset.n='≈'+n+'k captions';h.appendChild(d)})})();
+// bouncing smileys
+(function(){const box=document.getElementById('smileys');
+const face='<svg viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="27" ry="24" fill="none" stroke="#ffd100" stroke-width="4" transform="rotate(-8 32 32)"/><ellipse cx="25" cy="26" rx="2.6" ry="4.5" fill="#ffd100"/><ellipse cx="38" cy="25" rx="2.6" ry="4.5" fill="#ffd100"/><path d="M22 38q10 9 20-1" fill="none" stroke="#ffd100" stroke-width="4" stroke-linecap="round"/></svg>';
+const spots=[[7,12],[9,58],[6,82],[91,22],[93,48],[90,76]];
+spots.forEach(([x,y],i)=>{const el=document.createElement('div');el.className='smiley';el.innerHTML=face;
+ el.style.left=x+'%';el.style.top=y+'%';
+ el.style.setProperty('--d',(1.4+i*.23)+'s');el.style.setProperty('--h',(-30-i*7)+'px');el.style.setProperty('--f',(2.5+i*.6)+'s');
+ el.style.animationDelay=(-i*.4)+'s';box.appendChild(el)})})();
+// joke types
+const DATA=[["If you can meditate here, you can meditate anywhere.", "D"], ["Does this suit make me look flat?", "W"], ["And one day your son will keep you from having a heart attack.", "K"], ["Yes I did say to make your mat your \"home\" during class but...", "D"], ["We've seen a lot of newcomers inspired by the primaries ... people finding they can hold all kinds of awkward positions. But for us, size actually does matter and it's just too big.", "T"], ["We're pretentious, not ostentatious.", "W"], ["They only allow one carry-on.", "W"], ["Do you think I need to post a new Tinder photo?", "T"], ["I'm told the coffee here is to die for.", "W"], ["They got you on intent.", "W"], ["We're unable to find a jury of your peers.", "W"], ["It's tough to see an old actor like Hanks trying to recapture his Glory days.", "T"], ["He thinks he's Lawrence of Suburbia.", "W"], ["Mr. Sandman, your hardwood floor specialist at it again", "T"], ["If he hadn't lost his camel he would have made it by now", "D"], ["We might be empty nesters sooner than we thought.", "R"], ["This may be his final tweet.", "T"], ["I think we're safe, it's Dick Cheney.", "T"], ["Would you feel more comfortable on the floor ?", "D"], ["Well, I thought your mother was joining us...", "R"], ["Have you tried turning it off and back on again?", "T"], ["I don't mind the monkey see as much as the monkey doo.", "W"], ["Harry has his usual dream before his mother-in-law's visit.", "R"], ["Remember all those times you said I was wrong?", "R"], ["It was autocorrected to 'hula.'", "T"], ["This meeting is getting away from me.", "D"], ["Your overhead is going to kill you.", "W"], ["Yes, it's hot. But a ceiling fan will only make things worse.", "D"], ["Sorry, totally thought I could jump it.", "D"], ["Yeah, well your profile wasn't exactly honest either.", "R"], ["I ain't heavy, I'm your blubber.", "W"], ["Our chef trained at the Paris Metro.", "D"], ["If you see something, say something.", "T"], ["I'll bet that last restaurant will never have \"All You Can Eat Shrimp\" on their lunch menu again.", "K"], ["You and your surfaris.", "W"], ["I just couldn't 'catch and release because who would've believed such a whale of a tale?", "W"], ["I'm afraid we're out of time, but I'd like to see you again in 5,000 miles …", "W"], ["He told me that the patent expired.", "D"], ["I'm not a big cat person.", "W"], ["He doesn't seem to appreciate the gravity of his situation.", "W"], ["If I was a younger man I'de ask you out on a date.\" \"Shush, I'm trying to listen.\" \"If I was handsome like a movie star, maybe then?\" \"It's only what's inside you that counts.\" Said the Doc sympathetically. \"Gold Digger.\" \"You're imposable.", "R"], ["My brother has a rent-stabilized safe deposit box on 19th St. Perhaps you could go in together on a Dumpster?", "D"], ["Let me guess...the Gym Reaper?", "W"], ["You must be kidding. I've got tickets for 'Hamilton' tonight.", "T"], ["Well, at least the 800-lb gorilla finally left.", "W"], ["Have your person contact my person.", "D"], ["Are you thinking what I'm thinking?", "O"], ["...and I'll need an office with a window.", "D"], ["We never should have applauded.", "D"], ["l knew they were smart, but sarcastic?", "D"], ["We're not the only ones that could use a shave.", "W"], ["I'm going to need you to take one small step out of the vehicle", "W"], ["So Major Tom... Do you know how fast you were going?", "T"], ["Well, five acres of popcorn back there says you were.", "D"], ["Above all, we value restraint.", "W"], ["OK. NOW we can discuss the election.", "T"], ["Where do you see yourself five chairs from now?", "W"], ["Are you willing to relocate?", "W"], ["When I asked you to line up a meeting with the Department Chairs, this is not what I meant.", "W"], ["Ladies and gentlemen, if you look to your right, you’ll see a gift of friendship from the people of France; straight ahead, a gift of friendship from the people of Russia", "T"], ["Noah, trust me. Its over.", "T"], ["I'd like to see other people.", "R"], ["Maybe his second week will go better.", "T"], ["Would you like that straight up, on the rocks, or sprayed directly in your face?", "D"], ["You're the one who said I wasn't eating enough fiber.", "R"], ["So I stick the head up a few times, the lifeguard runs in, bingo!", "K"], ["So...how did your first husband die?", "K"], ["Mom! When you said I could have my old room back, this isn't what I had in mind.", "R"], ["Fine, mom. You've made your point. I'll start looking for an apartment tomorrow.", "R"], ["I pictured it differently when you said you kept my room just like it was.", "R"], ["Nope, still not ready to finish those peas.", "R"], ["That was my car.\n", "D"], ["He dove off the plank. I told you he was tired of hearing about Trump, we've got to talk about something else.\n", "T"], ["Did he just say his pronoun is 'wheeeee'?\n", "W"], ["What am I doing here? I missed my flight.", "D"], ["Go ahead, ask what our first baseman's name is.", "T"], ["\" I can only make out : ' ... is required IMMEDIATELY ' .", "O"], ["That's Ahab's brother, Rehab. He's in pet therapy.", "W"], ["Call him Ishmeow.", "W"], ["Like I'm the first person who's tried sleeping their way to the top.", "R"], ["It's called a Murphy desk.", "W"], ["Our timeshare presentation will begin in about 5 minutes.", "D"], ["Grammatically, indeed it IS sleep with the fish, not 'fishes'.", "W"], ["So when are you two taking the plunge?", "W"], ["I know this isn't the kind of farewell party you were expecting.", "K"], ["At this time I'd like to turn it over to Mr. Thompson from our satellite office.", "W"], ["I think you fail to recognize the gravity of our situation, Atkins.", "W"], ["My favorite? Rear Window. You?", "T"], ["I know. I know. I have anchor management issues.", "W"], ["Arrgh, we'll see if the bathroom key goes missing now!", "D"], ["It was free, but the shipping cost me an arm and a leg.", "W"], ["Now let's see 'em walk off with the bathroom key!", "D"], ["They've appeared out of nowhere , in pools all over the world.", "O"], ["He has a bigger house, a bigger car, and now a bigger ball - need I go on?", "D"], ["You have to leave now. Visiting hours are over and happy hours are starting.", "D"], ["It's the only treatment covered by my insurance.", "T"], ["The field will soon be littered with habeas corpuses.", "W"], ["The streets will run red with tape", "W"], ["I feel like he knows I wrote that Yelp review.", "T"], ["It's his last shift before he becomes White House Chief of Staff.", "T"], ["Apparently \"pepperoni pizza\" autocorrects to \"paparazzi posse\".", "T"], ["And only last week he was the press secretary.", "T"], ["The food is ok, but the media coverage is excellent.", "T"], ["Just for fun, let's send it back.", "D"], ["Whatever, he still shits in a box.", "D"], ["It's a gift from King Hammacher of Schlemmer.", "W"], ["When he starts acting like a king, I'll start acting like a guard.", "W"], ["Got any ideas for the upcoming traffic circle?", "D"], ["It says very clearly that there are penalties for early withdrawal.", "W"], ["Tell Jim to stop messing with the 3D printer.", "T"], ["And they say life can't exist in a vacuum.", "W"], ["I didn't get it at first either, then it hits you.", "W"], ["I'd brake for her.", "W"], ["This one is good, but I literally couldn't stop looking at the headlights exhibit.", "W"], ["The art is subtle, but then it hits you.", "W"], ["Siri, how far can a hunchback jump?", "T"], ["Did I tell you I found someone to watch the place while we're away?", "D"], ["Do you need a minute?", "D"], ["They'll never believe this in a million years!", "D"], ["No one will believe this, not in a million years.", "D"], ["He did my summer cave in Lascaux, too.", "W"], ["I’m a marine psychologist.", "W"], ["Of course it's cold - you're my 4th patient today!", "W"], ["Back to work birds, and enough with the wisequacks!", "W"], ["...oh, and there's a note from your mother.", "R"], ["What I had actually said was \"Take a stab at it and get back to me\"", "K"], ["I'd like to switch to paperless statements.", "W"], ["I'm pretty sure it's a final notice", "D"], ["She knows.", "R"], ["If I wanted a boss with no pants, I'd have stayed in Hollywood.", "T"], ["If he asks you if you want to see his other carrot, just say no.", "R"], ["I checked the fine print. There’s no fee for emotional baggage.", "W"], ["Oh, we're not traveling. Our new health plan only covers X-rays done by TSA screening.", "T"], ["If they lose him, I get $750.", "K"], ["I'm the fitness guru. The wisdom guru is one mountain over.", "D"], ["It's called a \"pet.\"", "D"], ["I dreamt last night that some day judges might just require a small plastic bracelet", "T"], ["When I said abduct the dog, I meant President Trump...", "T"], ["My research on tail movements suggests he has to “go,” but I haven’t been able to determine what that means...", "D"], ["Good luck, Zorg. Remember, you hate cats and mailmen.", "D"], ["They feed him, bath him, and pick up his poop. He seems to be their leader.", "D"], ["Why couldn't you just pee behind a bush?", "W"], ["The wall was dumb, but these border guard disguises are even worse.", "T"], ["I'm afraid, sir, since you were on the floor for more than five seconds, there's nothing we can do for you.", "K"], ["He's only known to us as John Dough.", "W"], ["I have a one o'clock reservation, last name is Miller but I'm no longer a party of four.", "K"], ["The drawing is the easy part. It's coming up with a caption that's tough.", "O"], ["How do you know it doesn't look like you?", "D"], ["I'm calling it \"The Elephant in the Room\"", "W"], ["You’re better off over there, in this reality Trump is president.", "T"], ["Well, you're no masterpiece yourself.", "D"], ["We're in the lower floor of IKEA....where are you?", "T"], ["It says \"Man Looking Stupid\". What does yours say?", "O"], ["Due to NEA budget cuts, the painting you would have seen here will be described by my wife, Ethel, her sister, Irene, and myself.", "T"], ["I was hoping taxes would go first.", "T"], ["He died doing what he loved.", "K"], ["The last guy played beautifully, but he couldn't handle the pressure.", "K"], ["Why does everything look like food when I am on a diet?", "D"], ["No one cares that the knife came out clean.", "K"], ["Wait... I was adopted?", "R"], ["\"Fine, but for our second date you are coming sewer rafting\".", "R"], ["Looks like his past caught up with him.", "W"], ["The coroner said it occurred sometime between 360 million years ago and 4am.", "K"], ["“I’m the carrot. He’s the stchick”.", "W"], ["Start talking or we bring in the mime.", "D"], ["I'm moving all of my music to the cloud.", "T"], ["I know you didn't send for a tuner. The people down in the valley did.", "D"], ["\"I hate fishing in the Hamptons\".", "T"], ["But before we head down... a short fire-safety video...", "D"], ["The pen is taking it pretty hard.", "W"], ["Lower it a bit, Mar-a-Lago's just coming back around.", "T"], ["May I say, sir: quite riveting.", "W"], ["She’ll appreciate you’re wearing protection.", "W"], ["OK ... but tell your friends it's BYOB.", "D"], ["If you want cheese, you’ll have to stay on until 59th Street.", "T"], ["Sir, did you leave a kite at the dog park by any chance?", "D"], ["Have you tried saying, \"Down, boy\"?", "D"], ["He's a beagle, but he claims the \"b\" is silent.", "W"], ["'Til death do us part\" was the agreement, Susan.", "R"], ["Hold on!--it's just a dead zone.", "W"], ["Would you like to hear about our fall specials?", "D"], ["Table for two, by the window. Is there a problem?", "D"], ["Maybe one day she’ll realize I’m the one that got away.", "R"], ["For the record, I was opposed to the wall.", "T"], ["Still want to vote Republican, Ed?", "D"], ["It’s Florida. We stand our ground.", "T"], ["Please put your trunks on before the tide goes out!", "D"], ["I'd sit in first class if I had enough dough.", "W"], ["I only arrested the one on the left. But when we interrogated her she really opened up.", "R"], ["Now that recreational pot is legal, you'll be seeing a lot more of us.", "T"], ["Shouldn't you be somewhere staring at a screen?", "T"], ["I think it's safe to assume it contains preservatives.", "D"], ["He must be the only one in the whole Middle East actually making concessions.", "T"], ["He offered us a franchise, but I think it’s a pyramid scheme.", "W"], ["[How disappointing, she thought] \nMy only \"date-night\" this week, and he's vegetarian.", "R"], ["So all they told you was ‘the guy in the overalls?’", "D"], ["Whaddaya mean this is a “working lunch” for you?", "D"], ["the Leaf Carpet", "O"], ["And in this exhibit we have the “leaves raker”, simulating what people did before the discovery of simply blowing them into other people’s yards.", "D"], ["- This new belts can make you fly.\n- But I am ok with the old one I wear, you sold it to me two day ago.\n- Well, it fits you (thinking to himself... I had them for years,thank god people like this guy exist)", "O"], ["Any care hints you can give me?", "O"], ["come up ! you little girl, with the help of your long hair", "T"], ["Stop you hemming and hawing, once focused, she is a real pussy cat", "O"], ["Check out channel 12. This idiot woman has a house full of cats.", "D"], ["The Trump Tower contract said they all had to be white.", "T"], ["They were fine until I told them room service is out of forbs.", "W"], ["Carol’s Dieting Log, Week 3: The hallucinations are getting worse.", "K"], ["Psssst... Hot cakes for sale?", "W"], ["My next selection sounds just like the last one.", "D"], ["\"Every time I  try to play 1 key I play 6 other keys\"", "D"], ["I like to feel the beat through the piano.", "D"], ["I should have just majored in Engineering.", "D"], ["Oh, you said \"Bach's\"", "W"], ["With this house, timing is everything.", "W"], ["I think this listing will be on par to your liking.", "W"], ["Don’t bring a camera, you said.  Just enjoy the experience, you said.", "D"], ["He's an agent and he wants to make us rich and famous.", "D"], ["So, Smallfoot does exist, and is well on his way up the (food) chain.", "W"], ["There's nothing funny here, so please step back.", "D"], ["You folks may have seen this trick in the last Florida election.", "T"], ["Damn you woman, did you at least get a baby sitter\"", "R"], ["Now I'll try paper; I apologize about the rabbit.", "D"], ["The L Train is going to be coming through", "W"], ["Oh, a REPTILE dysfunction...", "W"], ["My husband was a snake oil salesman", "W"], ["I prescribe you two snake hatchlings to grow up on your feet.", "O"], ["It’s a one-way only trip....there’ll be no coming back!", "K"], ["I said, bitch, I'm Dirt McGirt, fresh out and back on the scene,\nand don't you ever in your life turn ya back on the king", "T"], ["Instead of a Cabernet,I would think your  loyalty would have for \"Grey Goose\" on the rocks!", "O"], ["Meet Trump's nominee for the Centers for Disease Control.", "T"], ["I ordered Alfredo, Alfredo !", "W"], ["Cancel the molten lava cake.", "D"], ["I can't wait to see the Molten Lava Cake.", "D"], ["And on the Seventh Day, we dug the Panama Canal...", "D"], ["North America's going to crush my face and I won't be able to do anything about it.", "K"], ["As you can see, my opponent choose to spend today at the beach", "T"], ["And this one, folks, is one of my favorites of James Taylor... ahem... ♪ ♫\"There is a young cowboy, he lives on the range. His horse and his cattle are his only companions...\" ♫ ♪", "T"], ["So...you can't sing the blues the way you used to since the dust Pancho bit ended up in your mouth?", "W"], ["Another dog day afternoon John - check out the pet stores!", "T"], ["We had a good run, Ted, but I simply don’t have the counter space.", "R"], ["It’s not a king’s ransom, it’s your co-pay.", "T"], ["The robe is supposed to open in the back.", "D"], ["I’m afraid we’ve found a problem with the Crown Jewels.", "W"], ["Worse than a cold. It's a common cold.", "W"], ["So, which one of you is ‘Wealthy’?", "W"], ["\"Really? All of you are running for the Democratic presidential nomination?", "T"], ["Grouchy, you'll be Press Secretary, Dopey you'll be Attorney General...", "T"], ["Now I know why she calls him Hun.", "W"], ["They're registered at Blood Bath and Beyond.", "W"], ["...of course he 'takes' that woman. He's a viking. That's what they do.", "R"], ["Well, you're not what we ordered either.", "D"], ["You ordered Basil and Olive? Here we are.", "W"], ["I don't know either. We asked for a small table on the piazza.", "D"], ["Hello , we’re the Toppings!", "W"], ["When was the last time you saw either half of her.", "K"], ["He’s telling his friends it’s not deep. So be patient.", "D"], ["You should see the couch they have at the urologist's office.", "R"], ["No, Doc, I said \"tulips\" would make your office more inviting", "W"], ["What do uou mean MY oral fixation?", "R"], ["This is the last time I sign up for a research experiment sponsored by Ikea.", "T"], ["America, are you ready for a change?  I know I am", "T"], ["It’s the swimming portion that I am most concerned with.", "D"], ["Whew, I'm a lot rustier than I thought.", "W"], ["It started as a crusade, now it's just a commute.", "D"], ["Costume party?  No, substitute teacher, seventh grade.", "D"], ["As a previous partner, I thought I’d let you know.", "R"], ["Someone came to school with humans. Now we’ve all got them.", "D"], ["These should help with the hallucinations.", "K"], ["It only grows each time Trump tells a lie.", "T"], ["So suddenly mister bark at everything has nothing to say.", "D"], ["Honey, be nice... he's under a lot more pressure.", "R"], ["You know we could've had eggs for life, right?", "R"], ["Remember all the times I ran into the wall chasing that red dot? Who's laughing now, Gary?", "D"], ["For 13 years Fred inexplicably woke up with fingertips that smelled like tuna.", "D"], ["I always knew we'd wind up together.", "R"], ["My left or your left?", "D"], ["I said I wanted a wheat beer not a wet bear!", "W"], ["I thought you said your relatives were mobsters", "R"], ["I'll wait for you on the car.", "W"], ["Congratulations. You're now the branch manager.", "D"], ["He’s an attorney. Of course he’s cold-blooded.", "W"], ["Publicly, we're still saying there are no side effects.", "T"], ["There must be a Costco nearby.", "T"], ["You think this is awkward?\nImagine the view from the 5th floor.", "D"], ["Oh honey look, it’s your inflated ego", "R"], ["That one is for fighting high prices.", "D"], ["That, madam, is the price of freedom.", "D"], ["I have slayed the wagon.", "W"], ["My mother in law sucks all the oxygen out of the room.", "R"], ["... in case it DOESN’T stop at the penthouse ??", "D"], ["I told you - make a scarf for one of them, they'd all want one.", "D"], ["'What's more impressive is he's already filed the patent.'", "W"], ["Hmmmmm, we didn’t count on his thinking above the box.", "W"], ["Frankly, I'm so over this whole farm-to-table fad!", "T"], ["If there's a ring in here, Hank, I swear to God...", "R"], ["This is just until we can afford a ship.", "D"], ["I miss the splash!", "D"], ["This was more effective when I worked on the Staten Island Ferry.", "D"], ["I think the editors should pick a caption. Letting people vote is how we got Trump.", "T"], ["Where shall we begin--with acrophobia, claustrophobia, or fear of being crushed?", "K"], ["I know it's our first session, but I'm going to say codependence is at least a part of your problem.", "W"], ["Thanks for telling us, sir... ATTENTION, CLEAN UP IN AISLE SIX!", "K"], ["I know I don't look familiar, but believe me, I eat here all the time.", "D"], ["Just be glad I didn’t come here when I had a pony tail.", "D"], ["Sorry, pal. Tubas accompany, three's a crowd.", "D"], ["Forget everything you've ever thought about elevator music.", "W"], ["A man purse? You know how ridiculous you look?", "R"], ["We're here Zeke. We finally made it to California.", "T"], ["Make that armed and pretentious.", "W"], ["And to think, this was Times Square a month ago.", "D"], ["Well,I know what Duke Ellington would do.", "T"], ["Approach quietly, if they know you are five steps away, they'll depart.", "D"], ["Next week I'll move Heaven for you.", "R"], ["This was easier to carry when it was flat.", "D"], ["It’s mostly water weight”", "D"], ["We’re going down in flames. Going up in smoke is the next car over.", "W"], ["So now we know what the 'FIRE' button does.", "D"], ["Telling us to 'take the stairs' during a fire is an infringement on our rights! USA! USA! USA!\"", "T"], ["'Finally! A positive tweet.'", "T"], ["The bases are loaded and, frankly, so am I", "W"], ["Well the catcher is wearing a mask but everyone else is just staying six feet apart", "T"], ["Well, there’s your problem, we’ll need to change attire.", "D"], ["God, I cannot wait until they go back to work", "R"], ["God I wish they’d had kids", "R"], ["When you suggested wine, the hot tub, your balls and my pussy, I expected something different.", "R"], ["I've lost six pounds and a toe since starting this diet...\"", "K"], ["So, if I can see it and you can see it, then it isn't the brownies.", "D"], ["Sure, this part eats a lot, but the Johnson's half has its own set of drawbacks.", "R"], ["The only downside is that the monthly rent has to be paid in quarters", "D"], ["If you want a side-by-side, you'll have to go to the suburbs.", "D"], ["Nothing in the neighborhood stacks up against it.", "W"], ["Now imagine having to do that in heels", "D"], ["Your wife is lucky.  I can't even get my husband to pick up his towel.", "R"], ["I am also unattainable.", "R"], ["I can still vote by mail,you know.", "T"], ["The piano's in tune, but the house is a little flat.", "W"], ["Less woofer?", "W"], ["\"MEET ??\". I heard \"EAT\".", "W"], ["It's the closest you'll get to Manhattan in your price range.", "D"], ["No cable, but satellite works great up here!", "W"], ["Wow, you student loan people really know how to track someone down.", "T"], ["If you're free after work, I know this hole-in-the-wall place you'll love.", "W"], ["Says here, you have a lot of lab experience.", "D"], ["I know you grew attached to them, but we need to terminate those four turtle subjects", "K"], ["Well, I think we did more than scratch the surface today", "W"], ["Isn't it true, Mr. Bear, that you were in bed with my client on the night in question?", "W"], ["It's true, your honor. I slept with the witness.", "W"], ["Boss is makin' us work from home now.", "T"], ["People don't realize how hard it is to Work From Home in my profession.", "T"], ["Bad news. Edith left with the DJ.  I guess you can't have your cake and Edith, too.", "W"], ["Your meal came with a toy?", "D"], ["So much for the security of cloud-based meetings.", "T"], ["And that’s when jack realized bean stalks lead to bean counters.", "W"], ["No one here seems to know Jack.", "W"], ["We have a stalker.", "W"], ["Trust me—I know their language. If he’s ‘raking it in,’ it’s money.", "W"], ["Just to mess with him put them back on the tree.", "D"], ["He may be my best friend, but you will always be the reason mom and I got married.", "R"], ["Of course you're not a rescue...who would say that to you?", "R"], ["Of course we wanted a son. But we also wanted unconditional love.", "R"], ["We never, ever say \"charge it\".", "D"], ["Yes, ma'am, he's the owner. We think of it as china in a bull's shop.", "W"], ["Don’t be fooled. He has a dark side.", "W"], ["Be careful.  He has a dark side.", "W"], ["Don't worry, it's just a phase.", "W"], ["I think it's just a phase.", "D"], ["Getting warmer.", "D"], ["All right, now out like a lamb!", "W"], ["I could never pull that off.", "W"], ["This job is much ado about mutton.", "W"], ["Remember to check for faces—I once barked at a cotton bale for hours.", "D"], ["I had to break up with my last boyfriend because he was a prick.", "W"], ["If you see a fork in the road, avoid it.", "W"], ["I wish they'd stop calling us 'spineless.'", "W"], ["I chased you down for 700 pages and now I run into you in the cereal aisle?", "T"], ["Hit me again with your cart and I'll hunt you down until the day I die.", "K"], ["Whoa, the new recruit went down the laundry chute.", "D"], ["I’m not sure the department knows what diversity in the workplace really means.", "T"], ["What if I don't identify with either?", "T"], ["You knew I was a Neanderthal when you married me.", "R"], ["Of course everything's locally sourced.  Where else is there?\"", "D"], ["If you’re still here, your time is up.", "D"], ["Honey can you close the door? I’m in a meeting.", "R"], ["There are two things certain in life: death and taxidermy.", "W"], ["No, Jerry, I did not have a good weekend.", "D"], ["Would monsieur care to sniff the lid?", "D"], ["What color was Madam’s retainer?", "D"], ["He said he's welcoming us to the neighborhood. Do you remember moving?", "D"], ["Let’s hold out for Death by Chocolate .", "W"], ["You're cold blooded.  You belong in upper management.", "W"], ["I’ll give you a ballpark figure.", "W"], ["This is the only time I would consider myself anti-vacs", "T"], ["My biggest fan was my late husband.", "R"], ["He may be here to protect, but I'm here to serve!", "W"], ["…yeah, we ordered from the wrong Amazon.", "T"], ["He's an adventure capitalist.", "W"], ["When you told me your ex wanted every last dime, I had no idea she would take it this far.", "R"], ["I’ll bet they can’t even detect irony.", "W"], ["This isn't what I meant when I said to go towards the light.", "K"], ["Your first time in Australia?", "D"], ["„.dnos ǝɥʇ ɹǝpɹo ʇ’uoᗡ„", "O"], ["I could use some arrr and arrr.", "W"], ["They'll never know what we used our tiny arms for.", "D"], ["It was worse when he was an airline mechanic.", "D"], ["You'll need a key to use the bathroom.", "D"], ["You know how it is. You promise yourself you're going to use it every day, but after a couple of weeks it just ends up in the back of the garage.", "D"], ["Don't sell him short.  He did solve that crossing the road thing.", "W"], ["We’ve got it narrowed down to two possibilities.", "D"], ["Him? That's the guy who figured out how much wood a woodchuck could chuck.", "W"], ["Well, as it turns out, he didn't taste like chicken.", "K"], ["Technically, the goldfish is still in this bowl.", "W"], ["Sink or swim is nothing. Be glad you weren't here when the corporate culture was dog eat dog.", "W"], ["I heard you were leaving but I didn't know you were getting fired.", "D"], ["Pretty sure I said French wines.", "W"], ["I find Nietzsche hard to digest.", "W"], ["I have something to tell you, but first I want to ask if you've noticed how pleasant it is without all the barking this morning?", "D"], ["Looks like you ordered from the wrong Amazon.", "T"], ["Looks like treble at the OK Chorale.", "W"], ["Just had a thought. What if I put the wheel on the outside?", "D"], ["I really hope you make better use of your last two wishes.", "D"], ["Ok, fine. You are capable of change.", "R"], ["I see your divorce went well.", "R"], ["Walter soon realized that he was not prepared for life in the fast lane.", "W"], ["Sir, I am not going to tell you again, your ride is over.", "D"], ["How far to the nearest metal ceiling?", "D"], ["So far, it looks like no one is coming to the recital.", "D"], ["No bag, thanks. I want my wife to think I caught it.", "R"], ["Sure, it's fresh.  I know the guy who caught it.", "D"], ["Those must be the legal aliens.", "W"], ["You mate it. We plate it.", "W"], ["That drummer downstairs doesn't know who he's messing with.", "D"], ["You’re seriously asking why my bathroom breaks are so long?", "D"], ["Your horse is in my parking spot again.", "D"], ["I must say, when your profile said “Must like cats” this isn’t exactly what I was expecting…", "R"], ["It was even weirder when he was on the swim team.", "D"], ["We're hoping to see more of him as the season goes on!", "D"], ["He's got no skin in the game.", "W"], ["We DID draft him sight unseen\"", "W"], ["The previous owner outgrew it.", "D"], ["Okay I'll grab some crayons and get started on the paper work. \"", "D"], ["Quick! What has 4 heads, 3 tails, no dignity and desperately needs a martini?", "D"], ["Please tell me that the wet spot on my back is from the fishbowl.", "D"], ["if you can do that, i don’t see what’s stopping you from emptying the dishwasher", "R"], ["I think he's been seeing the woman upstairs.", "R"], ["Let's end here. I know you have a plane to catch.", "D"], ["He’s still dizzy from the crop circles.", "D"], ["We cut our trip to Earth short - great scenery but no sign of intelligent life.", "D"], ["No matter how far we go, your freaking parents always show up.", "R"], ["I regret the marble countertops", "D"], ["Sorry for the wait, but when he got in he hit all the buttons.", "D"], ["Everyone ignores the elephant in the room, but take one on the elevator and everyone has something to say.", "W"], ["If Greenpeace shows up, act distressed.", "T"], ["That had better be a paper straw.", "T"], ["Everything I drink turns to blubber.", "W"], ["Ditch the drink.  The whale watchers are in sight.", "D"], ["Please don't tell me to get off the couch", "D"], ["It's nice to have a place where I'm allowed on the couch.", "D"], ["It's like you can't even sniff someone's butt anymore.", "D"], ["Now now don’t get short with me", "W"], ["There's no cell service out here but fortunately I have a land line.", "W"], ["Before I send someone out there, please unplug the string from the back of your can then plug it firmly back in.", "T"], ["It has unlimited, data, unlimited minutes, with one string attached.", "W"], ["My ex-wife got most of the house.", "R"], ["You're an improvement over my last date. He was plastered.", "W"], ["You told me to pack light.", "D"], ["A genie granted me one wish. I said, ‘make me a star’.", "W"], ["I hope nobody needs to go North.", "D"], ["I preferred when it was just the elephant in the room", "W"], ["Circuits, Alexa! I said, ‘Order circuits!’", "T"], ["You told me to come back when I got my act together!", "W"], ["I can change.", "R"], ["I haven't an inkling.", "W"], ["And when she woke up nobody believed her. The end.", "D"], ["The first planet was much too cold.  The second planet was much too hot.  But the third planet was juuust right.", "D"], ["Yes dear, I am a legal alien.", "W"], ["You heard me right ladies and gentlemen; we're arriving early and your luggage is on this plane!", "D"], ["Watch me pull out some hidden fees from thin air.", "D"], ["And this is why we don't get invited to dinner parties.", "D"], ["First the good news. Nobody's getting canned.”", "W"], ["I'm detecting a beat.", "W"], ["I think I turned my clocks back too far.", "D"], ["I'm an anesthesiologist.", "D"], ["I'm still adjusting to the time change.", "D"], ["They're looking for the miniature golf course.", "D"], ["All they said was, \"Take us to your Masters.\"", "W"], ["Okay, Mr. I-Know-All-the-Rules, here's one for you.", "D"], ["Don't judge me.  I was young and needed the money.", "D"], ["I used to be able to do that.", "D"], ["The loudest boos are coming from my mother.  Let’s start there.", "R"], ["And then, it hit me.", "W"], ["We will not negotiate with terriers.", "W"], ["Your hiccups are gone.", "D"], ["This is the option covered by your insurance", "T"], ["Your eggs will be right out", "D"], ["They recommend the beef.", "D"], ["Sir, there are no sirens here. That’s just our logo.", "W"], ["Sorry sir there was a typo it should have read elderly Pilates meet up.", "D"], ["Sorry, we're cashless.", "T"], ["My name is George Santos. You can trust me, my mother was also a cow and she died in Pearl Harbor.", "T"], ["You’re standing right where I want to put the crop circle.", "D"], ["Until now, my dear Watson, we have never had a cross word between us.", "W"], ["Some mastermind. It’s in pencil.", "D"], ["And his caption was lost forever.", "K"], ["Why am I even paying for harp lessons?", "D"], ["Careful. It took me a week to make that one.", "D"], ["And then we trap them in the gift shop.", "D"], ["I understand your surprise. It IS unusual to have a female pilot.", "D"], ["We expect a little turbulence until we get out of shotgun range.", "K"], ["This plane is going d-o-w-n.", "K"], ["Am I catching you at a bad time?", "D"], ["I’m afraid you need glasses.", "W"], ["You can leave your label on.", "W"], ["Mrs. Johnson, let me say once again, that although Mr. Johnson said he would give you the moon and the stars…they are not his to give and you are therefore not entitled to half”", "R"], ["I can see why he's scared of his own shadow.", "W"], ["Still selling cars Bob?", "D"], ["Is it me, or do you think they should have pulled the parachute chord by this point?", "K"], ["It seems like the Gordons are enjoying retirement a lot more than we are.", "R"], ["When they start to circle hide the dog", "K"], ["We’re going to need a bigger bird feeder.", "D"], ["I wouldn't fly Southwest anymore either.", "T"], ["Part of me loves it.”", "O"], ["The invite just says coat and tails.", "W"], ["If you go near the dressing room, you might want to be careful where you step.", "D"], ["Hey down there, you’re killing that song.", "D"], ["Don’t you ever take a holiday?", "D"], ["This motherfucker.", "O"], ["The grateful death", "W"], ["Shut the fuck up!", "O"], ["I'd ask directions but I'm a man.", "R"], ["I’m spending the summer in Mexico. I have a quesadilla there.", "W"], ["That would pair well with a great white.", "W"], ["I never said this would be a picnic.", "W"], ["Marco.", "T"], ["Caption contest finalists— Paul Nesja and Beth Lawler, have their own podcast; whereon, they inform their loyal listeners of their weekly entries; as well as point out to them, the awfulness of the two captions that they ultimately compete against.", "O"], ["Are you very satisfied, somewhat satisfied, or not at all satisfied with your pool experience?", "D"], ["It's a broken line.  Feel free to make a pass.", "W"], ["Corn on the curb", "W"], ["I’m starting to wonder why we were given free movie tickets.", "D"], ["Sarah quickly learnt the difference between extra-leg room  and extra leg-room", "W"], ["It's better than a screaming baby...it's better than a screaming baby...it's better than a ....", "D"], ["You can claim them as out-of-pocket expenses.”", "D"], ["I always leave a little room for doubt.", "W"], ["That’s where the locals eat.", "D"], ["Should we scrap our dinner plans or plan our dinner scraps?”", "W"], ["That’s where I met my wife.", "R"], ["I'm gonna go get a cafe au lait and a croisssant, want anything?", "D"], ["He’s still orange.", "T"], ["They're progressive lenses.", "W"], ["It's not \"my friend\", it's a desk lamp.", "D"], ["I've been asked to fill you in.", "W"], ["Yours is the worst case of identity theft we've seen.", "W"], ["What do you mean I booked you at the wrong pride event?", "T"], ["Don't howl, son. That’s the bark side.", "W"], ["It makes the holes we chewed in the couch seem so small.", "D"], ["One more round and I'll call it a day.", "W"], ["I turn around and the day is gone.", "D"], ["I need to look professional. I don't want to get axed.", "W"], ["Can you believe it? They’re making me branch manager!", "W"], ["I'm sure, doc.  I know when I'm licked.", "W"], ["Hush money.", "T"], ["This way, we'll all be crying about the same thing.”", "D"], ["Eye of Newt, toe of  Goetz, tongue of Kevin...", "K"], ["Did it go down the wrong way?”", "D"], ["You haven't noticed my new necklace.", "R"], ["It's so nice to meet someone who doesn't stare at my chest.", "R"], ["That eventually hit the spot.", "W"], ["So is it Mr. Potāto, or Mr. Potäto?", "W"], ["At first glance, I thought they were pelican briefs", "T"], ["This will be worth a fortune after he's incinerated.", "K"], ["I didn't even know he was Catholic.", "K"], ["It’s the camembert. The Cheez Whiz group is cranking out stick figures.”", "D"], ["Just stepping into the holidays.”", "W"], ["Now, where is that tree skirt?", "W"], ["You’re home early.", "R"], ["In the time remaining, I want you to think about the time remaining.", "D"], ["Listen you guys, I just went through this with Eenie, Meenie, Minie and Moe.”", "R"], ["From now on you’re all getting separate checks.", "D"], ["Yeah, he’s good. But I don’t think he’s going anywhere.", "W"], ["That reminds me—your mother called this morning.", "R"], ["Yes, but I am an icon and you Sir are merely a metaphor.", "W"], ["Don't you Republicans already have enough nuts?", "T"], ["I shouldn’t have warmed up.", "W"], ["If you close your eyes, the dishwasher sounds exactly like the ocean.", "D"], ["When we agreed to take separate vacations, I hoped you'd go somewhere else.", "R"], ["It's not the sound of gentle waves kissing the shore, Walter.\nIt's the dishwasher.", "R"], ["Being on cedar planks makes us really uncomfortable.", "D"], ["Wait, there’s a flood coming, and you want us to get IN the boat?", "D"], ["You're being nebulous again.", "W"], ["You could have mentioned that those photos were from 13 billion years ago.", "D"], ["HR is concerned about your crotch-grabbing.", "R"], ["You've broken another window.", "D"], ["We can stop here if it’s getting too scary.", "D"], ["The owner moved back in with his parents.", "R"], ["In your price range, it's either this or the bouncy house.", "D"], ["That’s how you paint a face.", "D"], ["I think it could use more balloons.", "D"], ["To Bed, Bath, and Beyond!", "T"]];
+const TYPES=[
+ ["D","Deadpan","Treating the absurd as perfectly ordinary.","var(--yellow)"],
+ ["W","Wordplay","Puns, double meanings, idioms taken literally.","var(--yellow)"],
+ ["T","Topical","Politics, brands, apps and pop culture.","var(--yellow)"],
+ ["R","Relationships","Marriage, parents, dating and sex.","var(--yellow)"],
+ ["K","Dark","Death, injury and disaster.","var(--yellow)"],
+ ["O","Other","Hard to place.","var(--yellow)"]];
+const EX={D:["If you can meditate here, you can meditate anywhere.","I regret the marble countertops"],W:["Long time no sea.","We will not negotiate with terriers."],T:["Looks like you ordered from the wrong Amazon.","This may be his final tweet."],R:["So...how did your first husband die?","I thought your mother was joining us."],K:["He died doing what he loved.","There are two things certain in life: death and taxidermy."],O:[]};
+const list=document.getElementById('typeList'),tip=document.getElementById('tooltip');
+TYPES.forEach(([k,name,desc,col])=>{const caps=DATA.filter(d=>d[1]===k).map(d=>d[0]);const pct=Math.round(caps.length/DATA.length*100);
+  const row=document.createElement('div');row.className='type';
+  row.innerHTML='<div class="t-name"><b>'+name+'</b><span>'+desc+'</span></div><div class="t-bar"><div style="width:'+(caps.length/DATA.length*100/0.34)+'%"></div><em>'+pct+'%</em></div><p class="t-ex">'+(EX[k][0]?'“'+EX[k][0]+'”':'')+'</p>';
+  list.appendChild(row)});
+function showTip(e){const c=e.target.dataset&&e.target.dataset.c;if(!c){tip.style.display='none';return}tip.textContent='“'+c+'”';tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-300)+'px';tip.style.top=(e.clientY+14)+'px'}
+
+</script>
 </body>
 </html>
