@@ -200,6 +200,7 @@
   /* finale */
   footer{padding:110px 0 120px}
   .finale{font-size:clamp(38px,5.6vw,66px);line-height:1;font-weight:800;letter-spacing:-.035em;color:var(--ink);margin:0 0 56px}
+  .outro{font-size:22px;line-height:1.5;color:var(--ink);margin:0 0 28px;max-width:640px}
   .finale::first-line{background:linear-gradient(transparent 60%,var(--yellow) 60%)}
 
   /* caption map */
@@ -236,10 +237,10 @@
   <div class="col">
     <div class="tag">The New Yorker Caption Contest, by the numbers</div>
     <h1>Recipe for a <span class="mark">good joke</span></h1>
-    <div class="stickers" aria-label="Funny equals brevity plus surprise plus truth">
-      <span class="st st-y">Funny</span><span class="op">=</span><span class="st">Brevity</span><span class="op">+</span><span class="st">Surprise</span><span class="op">+</span><span class="st">Truth</span>
+    <div class="stickers" aria-label="Does funny equal brevity plus surprise plus truth?">
+      <span class="st st-y">Funny</span><span class="op">=</span><span class="st">Brevity</span><span class="op">+</span><span class="st">Surprise</span><span class="op">+</span><span class="st">Truth</span><span class="op">?</span>
     </div>
-    <p class="dek">A data-driven look inside the New Yorker Caption Contest: 2.3 million captions, 385 contests, and the few lines that actually got a laugh.</p>
+    <p class="dek">What 2.3 million New Yorker cartoon captions reveal about humor—and how differently machines approach it.</p>
     <p class="byline">By <a href="https://chilinhhovo.github.io/portfolio/">Chi Vo</a> · 14 April 2025</p>
   </div>
   <div class="scroll-cue">Scroll ↓</div>
@@ -248,8 +249,7 @@
 <section>
   <div class="col">
     <h2>A very tough room</h2>
-    <p>One contest can get over 4,000 captions. Across 385 contests, that adds up to more than 2.3 million. And while people don’t always agree on what’s funny, the same ingredients keep showing up.</p>
-    <p>Captions get sorted into “funny,” “somewhat funny,” and “not funny.” Most land somewhere in the middle. “Funny” is rare. The crowd’s a tough judge—and getting a laugh takes real skill.</p>
+    <p>Across 385 New Yorker caption contests, readers submitted more than 2.3 million jokes. Few impressed their audience: 72% of votes rated captions as unfunny and just 8% as funny. What separates the good jokes from the bad?</p>
 
     <figure>
       <p class="fig-title">How readers voted</p>
@@ -263,13 +263,6 @@
         <div><b>8%</b><i style="background:var(--yellow)"></i>“funny”</div>
       </div>
     </figure>
-  </div>
-</section>
-
-<section>
-  <div class="col">
-    <h2>Funnier captions might not get more love</h2>
-    <p>Two million captions later, and here’s the punchline: most barely get a laugh. The majority hover just above “not funny,” with only a tiny handful hitting that sweet spot of genuinely funny. The curve drops off fast—like a joke that doesn’t land. Turns out, making people laugh is hard. Even in a contest built for humor, the average caption earns more sighs than smiles.</p>
     <figure>
       <p class="fig-title">Average funniness score per caption</p>
       <p class="fig-sub">Number of captions by average score (1 = not funny, 2 = somewhat funny, 3 = funny)</p>
@@ -279,11 +272,26 @@
   </div>
 </section>
 
+
 <section>
   <div class="col">
     <span class="st st-y st-label">Ingredient 1 · Brevity</span>
     <h2>Humor has a character limit</h2>
-    <p>Length doesn’t hurt a caption until it passes about 70 characters. Up to that point, scores are flat. After it, they slide, and captions over 150 characters score lowest of all. Brevity isn’t a magic trick, but rambling is a reliable way to lose.</p>
+    <p>Captions of 21 to 60 characters score highest. Beyond about 70 characters, ratings begin to fall. But the shortest captions fare slightly worse, too. A good joke needs few words—but enough to tell it.</p>
+    <figure>
+      <p class="fig-title">Funniness by caption length</p>
+      <p class="fig-sub">Average score relative to the rest of the same contest, in thousandths of a point on the 1–3 scale</p>
+      <div class="hbars">
+        <div class="hb"><span>1–20 characters</span><div><i style="width:11.3%;background:#c9c2b2"></i></div><b>−6</b></div>
+        <div class="hb"><span>21–40 characters</span><div><i style="width:9.1%;background:var(--yellow)"></i></div><b>+5</b></div>
+        <div class="hb"><span>41–60 characters</span><div><i style="width:8.4%;background:var(--yellow)"></i></div><b>+5</b></div>
+        <div class="hb"><span>61–80 characters</span><div><i style="width:4.0%;background:#c9c2b2"></i></div><b>−2</b></div>
+        <div class="hb"><span>81–100 characters</span><div><i style="width:26.9%;background:#c9c2b2"></i></div><b>−15</b></div>
+        <div class="hb"><span>101–150 characters</span><div><i style="width:56.4%;background:#c9c2b2"></i></div><b>−31</b></div>
+        <div class="hb"><span>151+ characters</span><div><i style="width:96.0%;background:#c9c2b2"></i></div><b>−53</b></div>
+      </div>
+      <p class="fig-src">2.3 million captions from 385 contests. Each caption’s score is compared with its own contest’s average, so easy and hard cartoons don’t skew the result. Captions over 150 characters score about 0.06 points below the 21–60 range, roughly half the typical spread of scores within a contest. Margins of error run from ±0.4 to ±2.7. The pattern holds when captions are weighted by votes and when only captions with 50 or more votes are counted. Controlling for vote counts shrinks the gap by about 60 percent but leaves its shape unchanged.</p>
+    </figure>
   </div>
   <div class="col">
     <figure class="ai-wrap">
@@ -920,7 +928,7 @@
 <section>
   <div class="col">
     <h2>Questions are fine. Exclamation points aren’t.</h2>
-    <p>We expected punctuation to matter, and that questions would land worse than statements. Across 2.2 million captions, it barely does. Captions ending in a question mark score the same as those ending in a period. The small penalty goes to captions that shout with an exclamation point or trail off with no punctuation at all.</p>
+    <p>We expected punctuation to matter, and that questions would land worse than statements. Across 2.3 million captions, it barely does. Captions ending in a question mark score the same as those ending in a period. The small penalty goes to captions that shout with an exclamation point or trail off with no punctuation at all.</p>
     <figure>
       <p class="fig-title">Funniness by final punctuation</p>
       <p class="fig-sub">Average score relative to the rest of the same contest, in thousandths of a point on the 1–3 scale</p>
@@ -935,30 +943,6 @@
   </div>
 </section>
 
-<section id="ingredients">
-  <div class="col">
-    <span class="st st-y st-label">Ingredients 2 + 3 · Surprise &amp; truth</span>
-    <h2>Something new, something true</h2>
-    <p>We’ve uncovered patterns in the data—and now, we turn to lived experience.</p>
-    <p>Stephen Turban, an entrepreneur turned stand-up comic in Vietnam, knows what it’s like to learn humor across cultures. Raised in the U.S., he now performs in Vietnamese—a language and culture he didn’t grow up with.</p>
-    <blockquote class="quote">“I'd say the biggest barrier for me when learning comedy in Vietnamese was less about language, and it was more about understanding the context of what everyone believes.”</blockquote>
-    <p>To be funny, he says, you need two things: something people haven’t thought of, and something they believe to be true. As a foreigner, the first is easy. The second is much harder.</p>
-    <blockquote class="quote">“There's a lot of things where I think I'm like, that's weird, but actually it's not quite true, because maybe everyone doesn't believe it.”</blockquote>
-    <p>He calls this “perspective-taking”—figuring out what an audience truly believes, then twisting that belief just enough to surprise them.</p>
-  </div>
-</section>
-
-<section id="types">
-  <div class="col">
-        <h2>Six kinds of funny</h2>
-    <p>Turban also points to a classic technique: deliberate misdirection, or misunderstanding something on purpose to get a laugh. Suppose a 19-year-old student mentions that her boyfriend is five years older. The misdirected reply, he suggests, would be: “Wow, so what is it like dating a 14-year-old?”</p>
-    <p>It's unexpected. It's borderline wrong. But it's clear enough to make people laugh.</p>
-    <p>The winning captions do the same thing on paper. We took a random sample of 600 of the top captions and sorted each one by the kind of joke it tells. Two styles carry the contest: deadpan and wordplay, both forms of misdirection, make up nearly two-thirds of the best lines.</p>
-        <div id="typeList"></div>
-    <p>Even in our data, we saw this pattern: funny captions often break expectations, flirt with absurdity, and twist something real just enough to surprise. In the end, good comedy requires both structure and empathy.</p>
-  </div>
-</section>
-
 <section id="map">
   <div class="col">
     <h2>A map of 17,723 captions</h2>
@@ -968,11 +952,11 @@
     <div class="msticky"><canvas id="mapc"></canvas><div id="maplabels"></div></div>
     <div class="msteps">
       <div class="mstep" data-s="0"><p>Each dot is a caption. Hover over one to read it.</p></div>
-      <div class="mstep" data-s="1"><p>Clusters can be found by keywords. Here are captions that mention <b class="kw" style="background:#d6336c">politics</b>, <b class="kw" style="background:#12a4a4">the pandemic</b>, <b class="kw" style="background:#1f4e79">pets</b> and <b class="kw" style="background:#f08c00">food</b>. Each topic forms its own island.</p></div>
-      <div class="mstep" data-s="2"><p>Now the <b class="kw kw-y">winners</b>, each contest’s five top-rated captions. They are everywhere. No topic owns funny.</p></div>
-      <div class="mstep" data-s="3"><p>The <b class="kw" style="background:#8a8a8a">losers</b> are scattered just the same. The map can tell what a caption is about, but not whether it lands.</p></div>
+      <div class="mstep" data-s="1"><p>Clusters can be found by keywords. Here are captions that mention <b class="kw" style="background:#d6336c">politics</b>, <b class="kw" style="background:#12a4a4">the pandemic</b>, <b class="kw" style="background:#1f4e79">pets</b> and <b class="kw" style="background:#f08c00">food</b>. Captions about similar subjects tend to cluster together.</p></div>
+      <div class="mstep" data-s="2"><p>Now the <b class="kw kw-y">highest-rated</b> captions, each contest’s top five. They are everywhere. No topic owns funny.</p></div>
+      <div class="mstep" data-s="3"><p>The <b class="kw" style="background:#8a8a8a">lowest-rated</b> are scattered just the same. The map can tell what a caption is about, but not whether it lands.</p></div>
       <div class="mstep" data-s="4"><p><b class="kw" style="background:#141414">ChatGPT</b> and <b class="kw" style="background:#7048e8">Claude</b> blend right in. By topic, the machines are hard to tell from the crowd.</p></div>
-      <div class="mstep" data-s="5"><p>What gives them away is phrasing, which this map doesn’t see. Captions that open with <b class="kw" style="background:#7048e8">“I told you…”</b> or “I said…” turn up all over, and Claude wrote a third of them.</p></div>
+      <div class="mstep" data-s="5"><p>Differences become clearer when we examine their phrasing. Captions that open with <b class="kw" style="background:#7048e8">“I told you…”</b> or “I said…” turn up all over, and Claude wrote a third of them.</p></div>
     </div>
   </div>
   <div class="col">
@@ -987,45 +971,72 @@
   </div>
 </section>
 
+<section id="ingredients">
+  <div class="col">
+    <span class="st st-y st-label">Ingredients 2 + 3 · Surprise &amp; truth</span>
+    <h2>Something new, something true</h2>
+    <p>Neither brevity nor the right subject can make a joke funny on its own. Stephen Turban, an American comedian who performs in Vietnamese, learned this the hard way. A former entrepreneur raised in the U.S., he had to work out what a Vietnamese audience takes for granted.</p>
+    <blockquote class="quote">“I'd say the biggest barrier for me when learning comedy in Vietnamese was less about language, and it was more about understanding the context of what everyone believes.”</blockquote>
+    <p>To be funny, he says, you need two things: something people haven’t thought of, and something they believe to be true. As a foreigner, the first is easy. The second is much harder.</p>
+    <blockquote class="quote">“There's a lot of things where I think I'm like, that's weird, but actually it's not quite true, because maybe everyone doesn't believe it.”</blockquote>
+    <p>He calls this “perspective-taking”—figuring out what an audience truly believes, then twisting that belief just enough to surprise them.</p>
+  </div>
+</section>
+
+<section id="types">
+  <div class="col">
+        <h2>Six kinds of funny</h2>
+    <p>Turban also points to a classic technique: deliberate misdirection, or misunderstanding something on purpose to get a laugh. Suppose a 19-year-old student mentions that her boyfriend is five years older. The misdirected reply, he suggests, would be: “Wow, so what is it like dating a 14-year-old?”</p>
+    <p>It's unexpected. It's borderline wrong. But it's clear enough to make people laugh.</p>
+    <p>How do popular captions pull this off? We examined 597 captions drawn from among the most voted-on entries. Nearly two-thirds relied primarily on deadpan humor or wordplay.</p>
+    <p>A caveat on the categories: they mix how a joke works (deadpan, wordplay) with what it is about (relationships, politics, death), and plenty of captions fit more than one. Each caption got a single label, so a pun about marriage is counted once, not twice.</p>
+        <div id="typeList"></div>
+    <p>For Turban, comedy is as much about understanding an audience as surprising it.</p>
+  </div>
+</section>
+
+
 <section id="ai">
   <div class="col">
-    <h2>AI writes captions in formulas. The winners don’t.</h2>
-    <p>We asked ChatGPT (GPT-4o) and Claude to caption the same 385 cartoons, then compared their lines with each contest’s five highest-scoring and five lowest-scoring human captions.</p>
-    <p>The machines reach for templates. More than a third of ChatGPT’s captions open by addressing someone (“Darling,” “Gary,”), and nearly one in five of Claude’s starts with some version of “I told you.” Winning human captions mostly skip the setup and go straight to the joke.</p>
+    <h2>AI has a weakness for stock phrases</h2>
+    <p>We asked ChatGPT (GPT-4o) and Claude to caption the same 385 cartoons, then compared their lines with each contest’s five highest-rated and five lowest-rated human captions.</p>
+    <p>The machines reach for templates. More than a third of ChatGPT’s captions open with a name or one-word aside and a comma (“Darling,” “Gary,”), and about one in six of Claude’s starts with some version of “I told you.” The highest-rated human captions mostly skip the setup and go straight to the joke. So do the lowest-rated: humans use these formulas about equally whether their jokes land or not. The formulas mark the machines, not bad jokes.</p>
     <figure>
       <p class="fig-title">Captions that use a stock formula</p>
-      <p class="fig-sub">Share of captions opening with a direct address, “I told you / I said,” “Well,” “Looks like,” “Don’t worry,” “Welcome to,” “Next time” or “Of course”</p>
+      <p class="fig-sub">Share of captions opening with a one-word address or aside and a comma, “I told you / I said,” “Well,” “Looks like,” “Don’t worry,” “Welcome to,” “Next time” or “Of course”</p>
       <div class="hbars">
-        <div class="hb"><span>ChatGPT</span><div><i style="width:49%;background:var(--ink)"></i></div><b>49%</b></div>
-        <div class="hb"><span>Claude</span><div><i style="width:35.5%;background:var(--ink)"></i></div><b>36%</b></div>
-        <div class="hb"><span>Winning captions</span><div><i style="width:14.4%;background:var(--yellow)"></i></div><b>14%</b></div>
+        <div class="hb"><span>ChatGPT</span><div><i style="width:47.5%;background:var(--ink)"></i></div><b>48%</b></div>
+        <div class="hb"><span>Claude</span><div><i style="width:30.6%;background:var(--ink)"></i></div><b>31%</b></div>
+        <div class="hb"><span>Highest-rated humans</span><div><i style="width:14.1%;background:var(--yellow)"></i></div><b>14%</b></div>
+        <div class="hb"><span>Lowest-rated humans</span><div><i style="width:11%;background:#c9c2b2"></i></div><b>11%</b></div>
       </div>
     </figure>
     <figure>
       <p class="fig-title">The formulas, by source</p>
       <p class="fig-sub">Share of captions using each pattern</p>
       <table class="ftab">
-        <thead><tr><th></th><th>ChatGPT</th><th>Claude</th><th>Winners</th><th>Losers</th></tr></thead>
+        <thead><tr><th></th><th>ChatGPT</th><th>Claude</th><th>Highest-rated</th><th>Lowest-rated</th></tr></thead>
         <tbody>
-          <tr><td>Opens by addressing someone (“Honey,” “Gary,”)</td><td class="hi">36%</td><td>13%</td><td>11%</td><td>9%</td></tr>
-          <tr><td>“I told you…” / “I said…” / “I’m telling you…”</td><td>5%</td><td class="hi">18%</td><td>0.5%</td><td>1%</td></tr>
+          <tr><td>Opens with one word and a comma (“Honey,” “Gary,” “Honestly,”)</td><td class="hi">36%</td><td>13%</td><td>11%</td><td>9%</td></tr>
+          <tr><td>“I told you…” / “I said…” / “I’m telling you…”</td><td>5%</td><td class="hi">16%</td><td>0.4%</td><td>0.7%</td></tr>
           <tr><td>Starts with “Well”</td><td class="hi">8%</td><td>0.5%</td><td>3%</td><td>1%</td></tr>
           <tr><td>Ends with a question mark</td><td>10%</td><td>7%</td><td>13%</td><td>14%</td></tr>
           <tr><td>Median length (characters)</td><td class="hi">75</td><td class="hi">65</td><td>50</td><td>54</td></tr>
         </tbody>
       </table>
     </figure>
-    <p>They also run long. The typical AI caption is 30 to 50 percent longer than a winning one, which is a lot of words to spend on a setup.</p>
+    <p>They also run long. The typical AI caption is 30 to 50 percent longer than a top-rated human one, which is a lot of words to spend on a setup.</p>
     <blockquote class="quote">“I'm telling you, Johnson, 'strategically streamlined workplace optimization' will play much better than 'downsizing'.”<span class="attr">Claude</span></blockquote>
     
-    <p>The machines also favor one kind of joke. We sorted 200 ChatGPT and 200 Claude captions into the same six joke types as the human winners. More than half of each model’s captions are deadpan, compared with a third of the winners. The AIs write fewer puns.</p>
+    <p>The machines also favor one kind of joke. We sorted 200 ChatGPT and 200 Claude captions into the same six joke types as the human sample. More than half of each model’s captions are deadpan, compared with a third of the most voted-on human captions. The AIs write fewer puns.</p>
     <figure>
       <p class="fig-title">What kind of joke, by source</p>
-      <p class="fig-sub"><i class="key" style="background:var(--yellow)"></i>Top human captions <i class="key" style="background:var(--ink)"></i>ChatGPT <i class="key" style="background:#8a8a8a"></i>Claude</p>
+      <p class="fig-sub"><i class="key" style="background:var(--yellow)"></i>Most voted-on human captions <i class="key" style="background:var(--ink)"></i>ChatGPT <i class="key" style="background:#8a8a8a"></i>Claude</p>
       <div class="tcs"><div class="tc"><span>Deadpan</span><div class="tc-bars"><i style="width:52.800000000000004%;background:var(--yellow)"></i><em>33%</em><i style="width:81.60000000000001%;background:var(--ink)"></i><em>51%</em><i style="width:84.80000000000001%;background:#8a8a8a"></i><em>53%</em></div></div><div class="tc"><span>Wordplay</span><div class="tc-bars"><i style="width:49.6%;background:var(--yellow)"></i><em>31%</em><i style="width:40.0%;background:var(--ink)"></i><em>25%</em><i style="width:38.400000000000006%;background:#8a8a8a"></i><em>24%</em></div></div><div class="tc"><span>Topical</span><div class="tc-bars"><i style="width:25.6%;background:var(--yellow)"></i><em>16%</em><i style="width:20.8%;background:var(--ink)"></i><em>13%</em><i style="width:14.4%;background:#8a8a8a"></i><em>9%</em></div></div><div class="tc"><span>Relationships</span><div class="tc-bars"><i style="width:19.200000000000003%;background:var(--yellow)"></i><em>12%</em><i style="width:14.4%;background:var(--ink)"></i><em>9%</em><i style="width:12.8%;background:#8a8a8a"></i><em>8%</em></div></div><div class="tc"><span>Dark</span><div class="tc-bars"><i style="width:9.600000000000001%;background:var(--yellow)"></i><em>6%</em><i style="width:4.800000000000001%;background:var(--ink)"></i><em>3%</em><i style="width:4.800000000000001%;background:#8a8a8a"></i><em>3%</em></div></div></div>
-      <p class="fig-src">Hand-labeled samples: 597 top human captions, 200 per AI model. Shares are accurate to about ±4 points for humans and ±7 for each model.</p>
+      <p class="fig-src">Hand-labeled samples: 597 of the most voted-on human captions, 200 per AI model. Shares are accurate to about ±4 points for humans and ±7 for each model.</p>
     </figure>
-    <p>Do the machines at least sound like the winners? Not really. Measured by meaning, ChatGPT’s captions sit as close to the losing human captions as to the winning ones, and Claude’s lean slightly toward the losers.</p>
+    <p>The machines’ captions are no closer in meaning to the highest-rated human captions than to the lowest-rated ones. But resemblance is not a measure of humor.</p>
+    <p>Whether these habits make AI less funny is another question. That would require readers to rate the captions without knowing who wrote them. For now, see if you can tell them apart.</p>
   </div>
 </section>
 
@@ -1040,8 +1051,13 @@
 
 <footer>
   <div class="col">
-    <p class="finale">Good captions are short, surprising, and strike a shared truth. The funniest often do all three in ten words or fewer.</p>
-    <p class="method"><b>Method.</b> Votes and captions from 385 New Yorker Caption Contests (over 2.3 million captions). Funniness score is the mean rating (1 = not funny, 2 = somewhat funny, 3 = funny). Joke types were hand-labeled for a random sample of 600 of the top captions by votes (2,623 unique captions in total), with 3 near-duplicate rewordings removed (597 labeled), so shares are accurate to roughly ±4 percentage points. AI comparison: one ChatGPT (GPT-4o) and one Claude caption per contest (10 Claude refusals excluded), compared with each contest’s five highest- and five lowest-scoring human captions (at least 20 votes). Similarity uses all-MiniLM-L6-v2 sentence embeddings. Joke types for AI captions were hand-labeled on a random sample of 200 per model, using the same categories as the human sample. Quiz captions are each contest’s highest-scoring caption with at least 20 votes.</p>
+    <p class="outro">Machines seem to know what people joke about. Asked for a caption, though, they tended to tell their jokes the same few ways. The best human captions draw on familiar experiences but find unfamiliar ways to express them.</p>
+    <p class="finale">Knowing what people think is one thing. Knowing how to surprise them is another.</p>
+    <p class="method"><b>Method.</b> Votes and captions from 385 New Yorker Caption Contests in the NEXT caption-contest dataset (2,292,227 captions with text). Funniness score is a caption’s mean rating (1 = not funny, 2 = somewhat funny, 3 = funny). “Highest-rated” and “lowest-rated” mean the five captions with the highest and lowest mean rating in each contest (at least 20 votes), not official contest winners.</p>
+    <p class="method"><b>Length.</b> Each caption’s score minus its contest’s average, averaged by length band within each contest and then across contests; margins of error reflect the spread across contests. Checks: weighting by votes, keeping only captions with 50 or more votes, and controlling for log vote count within contest. Code in <code>analysis/</code>.</p>
+    <p class="method"><b>Joke types.</b> Hand-labeled for a random sample of 600 captions drawn from a pool of 2,623 that ranked near the top of their contests by number of votes received. Vote count is not the same as average rating, though under the contest’s adaptive voting the two overlap: 84% of the labeled captions rank in their contest’s top ten by votes and 65% by mean rating. Three near-duplicate rewordings were removed (597 labeled). Each caption received one primary label. Shares are accurate to roughly ±4 percentage points; that margin covers sampling only, not disagreement over labels. No matching sample of low-rated captions was labeled, so these shares show which techniques are common among popular captions, not whether those techniques make a caption succeed. AI captions were labeled the same way on a random sample of 200 per model.</p>
+    <p class="method"><b>AI captions.</b> One caption per cartoon from ChatGPT (gpt-4o-2024-05-13) and Claude (claude-3-opus-20240229), generated through each company’s API by April 2025, with the cartoon image and a 100-token limit. ChatGPT prompt: “Write the funniest possible caption for this cartoon. Think like The New Yorker — clever, absurd, or dry humor welcome.” Claude prompt: “Write the funniest possible caption for this cartoon. Be clever, witty, or absurd like The New Yorker.” The last six Claude requests also asked it not to describe the cartoon or explain the caption. Claude returned no caption for three cartoons (contests 571, 888 and 893) and declined ten more, leaving 372. Stock formulas were detected by pattern-matching each caption’s opening (<code>analysis/formulas.py</code>); the one-word-and-comma pattern also catches asides such as “Honestly,”.</p>
+    <p class="method"><b>Similarity.</b> Cosine similarity between all-MiniLM-L6-v2 sentence embeddings; higher scores mean the captions’ numerical representations are more alike. It is not a calibrated measure of shared meaning, so only the comparisons between scores are meaningful, not their absolute values. For each AI caption we averaged its similarity to the contest’s five highest- and five lowest-rated captions and compared the two (378 ChatGPT and 365 Claude captions with matched contests). ChatGPT: 0.164 vs 0.165, difference −0.001 (95% CI −0.009 to 0.006). Claude: 0.143 vs 0.152, difference −0.009 (−0.015 to −0.003), standardized effect size 0.15. The caption map plots 17,723 captions: 15,086 from each contest’s 40 best-rated, including 1,890 top-five captions; 1,880 bottom-five captions; 385 from ChatGPT; and 372 from Claude. Quiz captions are each contest’s highest-scoring caption with at least 20 votes.</p>
     <p class="method"><a href="#top" class="totop">Return to the start ↑</a></p>
     <p class="method">By <a href="https://chilinhhovo.github.io/portfolio/">Chi Vo</a></p>
   </div>
@@ -1074,9 +1090,9 @@ Q.forEach((q,qi)=>{const opts=[['human',q.human],['chatgpt',q.chatgpt],['claude'
  el.innerHTML='<img src="quiz/'+q.c+'.jpg" alt="Cartoon from contest '+q.c+'" loading="lazy">'+opts.map(o=>'<button class="q-opt" data-src="'+o[0]+'">“'+o[1]+'”</button>').join('')+'<p class="q-res"></p>';
  el.querySelectorAll('.q-opt').forEach(b=>b.addEventListener('click',()=>{
   const ok=b.dataset.src==='human';done++;if(ok)right++;b.classList.add('picked');
-  el.querySelectorAll('.q-opt').forEach(x=>{x.disabled=true;const n={human:'Human winner · score '+q.score+' from '+q.votes.toLocaleString()+' votes',chatgpt:'ChatGPT',claude:'Claude'}[x.dataset.src];x.insertAdjacentHTML('beforeend','<span class="who">'+n+'</span>');if(x.dataset.src==='human')x.classList.add('human')});
+  el.querySelectorAll('.q-opt').forEach(x=>{x.disabled=true;const n={human:'Top-rated human · score '+q.score+' from '+q.votes.toLocaleString()+' votes',chatgpt:'ChatGPT',claude:'Claude'}[x.dataset.src];x.insertAdjacentHTML('beforeend','<span class="who">'+n+'</span>');if(x.dataset.src==='human')x.classList.add('human')});
   el.querySelector('.q-res').textContent=ok?'You found the human.':'Fooled you. The human wrote the highlighted one.';
-  if(done===Q.length)score.textContent='You spotted the human '+right+' out of '+Q.length+' times.'+(right>=4?' The formulas give the machines away.':right<=2?' The machines are better at passing than at winning.':'');
+  if(done===Q.length)score.textContent='You spotted the human '+right+' out of '+Q.length+' times.'+(right>=4?' The formulas give the machines away.':right<=2?' The machines pass for human more often than you might think.':'');
  }));
  box.appendChild(el)})})();
 // caption map (scrollytelling)
@@ -1100,7 +1116,7 @@ const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){step=
 document.querySelectorAll('.mstep').forEach(el=>mio.observe(el));
 cv.addEventListener('mousemove',e=>{const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=-1,bd=36;
  for(let i=0;i<P.length;i++){if(step>0&&!style(P[i]))continue;const[x,y]=px(P[i]),d=(x-mx)**2+(y-my)**2;if(d<bd){bd=d;best=i}}
- if(best<0){tip.style.display='none';return}const g=['Human','Human winner','Human loser','ChatGPT','Claude'][P[best][2]];
+ if(best<0){tip.style.display='none';return}const g=['Human','Highest-rated human','Lowest-rated human','ChatGPT','Claude'][P[best][2]];
  tip.innerHTML='<b>'+g+'</b><br>“'+C[best].replace(/</g,'&lt;')+'”';tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-300)+'px';tip.style.top=(e.clientY+14)+'px'});
 cv.addEventListener('mouseleave',()=>tip.style.display='none');
 fetch('data/caption_map.json').then(r=>r.json()).then(j=>{P=j.pts;C=j.caps;L=j.labels;size();timeline(j.timeline)});
