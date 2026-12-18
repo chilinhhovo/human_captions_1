@@ -224,6 +224,65 @@
   .tl-axis{position:relative;height:22px;font:13px var(--sans);color:var(--muted)}
   .tl-axis span{position:absolute;top:4px;transform:translateX(-50%)}
   @media (max-width:720px){.mstep{align-items:flex-end;padding:0 16px 12vh}.mstep p{max-width:none}}
+
+  /* ===== mobile ===== */
+  .msticky{height:100svh}
+  .hero-dots{width:100%;height:100%}
+  .tl{gap:0}
+  .tl-name{top:-24px}
+  .tl+.tl{margin-top:44px}
+  #tlPol{margin-top:44px}
+  .tl-axis span:first-child{transform:none}
+  .ai-wrap .g-aiPointText{max-width:94%}
+  .msteps{margin-top:-100svh}
+  figure:has(.ftab){overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:720px){
+    body{font-size:17px;line-height:1.6}
+    .col,.wide{padding:0 18px}
+    section{padding:56px 0}
+    figure{margin:36px 0}
+    .hero{min-height:88svh;padding:72px 0 64px}
+    h1{font-size:clamp(52px,15vw,72px);margin:.35em 0 .3em}
+    .tag{font-size:11px;padding:7px 10px}
+    .stickers{gap:8px;margin:4px 0 26px}
+    .st{font-size:16px;padding:8px 11px 9px;border-radius:11px;box-shadow:2px 2px 0 var(--ink)}
+    .op{font-size:20px}
+    .dek{font-size:19px}
+    h2{font-size:clamp(32px,9vw,42px);max-width:none}
+    section .col>p:first-of-type{font-size:18px}
+    .quote{font-size:24px;margin:32px 0}
+    .fig-title{font-size:19px}
+    .votebar{height:46px}
+    .votebar div{font-size:14px}
+    .votebar .f{font-size:0}
+    .vote-legend{gap:10px;font-size:12px}
+    .vote-legend b{font-size:30px}
+    .hist{height:180px;gap:2px}
+    .hb{grid-template-columns:104px 1fr 38px;gap:8px;font-size:13px;line-height:1.25}
+    .hb div{height:22px}.hb b{font-size:16px}
+    .ftab{font-size:12px}
+    .ftab th{font-size:11px;line-height:1.2;padding-left:6px;vertical-align:bottom}
+    .ftab td{padding-left:6px}
+    .ftab td:first-child{width:38%}
+    .tl{height:90px}
+    .tl-note{font-size:10.5px}
+    .tl-axis{font-size:11px}
+    .tl-axis span:first-child{display:none}
+    .t-ex,.ex{font-size:18px}
+    .mstep{align-items:flex-end;padding:0 14px 8svh;min-height:85svh}
+    .mstep p{max-width:none;font-size:16px;line-height:1.45;background:rgba(251,246,234,.94);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink);text-shadow:none;pointer-events:auto}
+    #maplabels span{font-size:13px}
+    #quiz{padding:64px 0 56px}
+    #quiz h2{font-size:clamp(38px,11vw,52px)}
+    #quiz .q{padding:16px;margin:32px 0;box-shadow:4px 4px 0 var(--ink)}
+    #quiz .q:nth-child(odd),#quiz .q:nth-child(even){transform:none}
+    .q-opt{font-size:20px;padding:12px 2px}
+    footer{padding:72px 0 88px}
+    .outro{font-size:19px}
+    .finale{font-size:clamp(32px,9vw,44px);margin-bottom:40px}
+    .method{font-size:13px}
+    .scroll-cue{bottom:16px}
+  }
 </style>
 </head>
 <body>
@@ -951,7 +1010,7 @@
   <div class="mscrolly">
     <div class="msticky"><canvas id="mapc"></canvas><div id="maplabels"></div></div>
     <div class="msteps">
-      <div class="mstep" data-s="0"><p>Each dot is a caption. Hover over one to read it.</p></div>
+      <div class="mstep" data-s="0"><p>Each dot is a caption. Hover over or tap one to read it.</p></div>
       <div class="mstep" data-s="1"><p>Clusters can be found by keywords. Here are captions that mention <b class="kw" style="background:#d6336c">politics</b>, <b class="kw" style="background:#12a4a4">the pandemic</b>, <b class="kw" style="background:#1f4e79">pets</b> and <b class="kw" style="background:#f08c00">food</b>. Captions about similar subjects tend to cluster together.</p></div>
       <div class="mstep" data-s="2"><p>Now the <b class="kw kw-y">highest-rated</b> captions, each contest’s top five. They are everywhere. No topic owns funny.</p></div>
       <div class="mstep" data-s="3"><p>The <b class="kw" style="background:#8a8a8a">lowest-rated</b> are scattered just the same. The map can tell what a caption is about, but not whether it lands.</p></div>
@@ -1057,7 +1116,7 @@
     <p class="method"><b>Length.</b> Each caption’s score minus its contest’s average, averaged by length band within each contest and then across contests; margins of error reflect the spread across contests. Checks: weighting by votes, keeping only captions with 50 or more votes, and controlling for log vote count within contest. Code in <code>analysis/</code>.</p>
     <p class="method"><b>Joke types.</b> Hand-labeled for a random sample of 600 captions drawn from a pool of 2,623 that ranked near the top of their contests by number of votes received. Vote count is not the same as average rating, though under the contest’s adaptive voting the two overlap: 84% of the labeled captions rank in their contest’s top ten by votes and 65% by mean rating. Three near-duplicate rewordings were removed (597 labeled). Each caption received one primary label. Shares are accurate to roughly ±4 percentage points; that margin covers sampling only, not disagreement over labels. No matching sample of low-rated captions was labeled, so these shares show which techniques are common among popular captions, not whether those techniques make a caption succeed. AI captions were labeled the same way on a random sample of 200 per model.</p>
     <p class="method"><b>AI captions.</b> One caption per cartoon from ChatGPT (gpt-4o-2024-05-13) and Claude (claude-3-opus-20240229), generated through each company’s API by April 2025, with the cartoon image and a 100-token limit. ChatGPT prompt: “Write the funniest possible caption for this cartoon. Think like The New Yorker — clever, absurd, or dry humor welcome.” Claude prompt: “Write the funniest possible caption for this cartoon. Be clever, witty, or absurd like The New Yorker.” The last six Claude requests also asked it not to describe the cartoon or explain the caption. Claude returned no caption for three cartoons (contests 571, 888 and 893) and declined ten more, leaving 372. Stock formulas were detected by pattern-matching each caption’s opening (<code>analysis/formulas.py</code>); the one-word-and-comma pattern also catches asides such as “Honestly,”.</p>
-    <p class="method"><b>Similarity.</b> Cosine similarity between all-MiniLM-L6-v2 sentence embeddings; higher scores mean the captions’ numerical representations are more alike. It is not a calibrated measure of shared meaning, so only the comparisons between scores are meaningful, not their absolute values. For each AI caption we averaged its similarity to the contest’s five highest- and five lowest-rated captions and compared the two (378 ChatGPT and 365 Claude captions with matched contests). ChatGPT: 0.164 vs 0.165, difference −0.001 (95% CI −0.009 to 0.006). Claude: 0.143 vs 0.152, difference −0.009 (−0.015 to −0.003), standardized effect size 0.15. The caption map plots 17,723 captions: 15,086 from each contest’s 40 best-rated, including 1,890 top-five captions; 1,880 bottom-five captions; 385 from ChatGPT; and 372 from Claude. Quiz captions are each contest’s highest-scoring caption with at least 20 votes.</p>
+    <p class="method"><b>Similarity.</b> Cosine similarity between all-MiniLM-L6-v2 sentence embeddings; higher scores mean the captions’ numerical representations are more alike. It is not a calibrated measure of shared meaning, so only the comparisons between scores are meaningful, not their absolute values. For each AI caption we averaged its similarity to the contest’s five highest- and five lowest-rated captions and compared the two (378 ChatGPT and 365 Claude captions with matched contests). ChatGPT: 0.164 vs 0.165, difference −0.001 (95% CI −0.009 to 0.006). Claude: 0.143 vs 0.152, difference −0.009 (−0.015 to −0.003), standardized effect size 0.15. The caption map projects the same embeddings into two dimensions with t-SNE (<code>analysis/map_layout.py</code>); distances on it are approximate. It plots 17,723 captions: 15,086 from each contest’s 40 best-rated, including 1,890 top-five captions; 1,880 bottom-five captions; 385 from ChatGPT; and 372 from Claude. Quiz captions are each contest’s highest-scoring caption with at least 20 votes.</p>
     <p class="method"><a href="#top" class="totop">Return to the start ↑</a></p>
     <p class="method">By <a href="https://chilinhhovo.github.io/portfolio/">Chi Vo</a></p>
   </div>
@@ -1100,7 +1159,11 @@ Q.forEach((q,qi)=>{const opts=[['human',q.human],['chatgpt',q.chatgpt],['claude'
 const TOP={politics:['#d6336c',1,'Politics'],pandemic:['#12a4a4',2,'Pandemic'],pets:['#1f4e79',4,'Pets'],food:['#f08c00',8,'Food']};
 let P=[],C=[],L={},step=0,W=0,H=0,box={x:0,y:0,s:1};
 function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
- const wide=W>900,s=Math.min(wide?W*.62:W*.94,H*.86);box={s,x:wide?W-s-Math.max(24,(W-1120)/2):(W-s)/2,y:(H-s)/2};place();draw()}
+ const pad=12,wide=W>900,narrow=W<=720;let s,x,y;
+ if(wide){s=Math.min(W*.62,H*.86);x=W-s-Math.max(24,(W-1120)/2);y=(H-s)/2}
+ else if(narrow){s=Math.min(W-2*pad,H*.58);x=(W-s)/2;y=Math.max(pad,H*.05)}
+ else{s=Math.min(W*.9,H*.8);x=(W-s)/2;y=(H-s)/2}
+ box={s,x,y};place();draw()}
 const px=p=>[box.x+p[0]*box.s,box.y+p[1]*box.s];
 function style(p){const g=p[2],f=p[3];
  if(step===1){for(const k in TOP)if(f&TOP[k][1])return TOP[k][0];return null}
@@ -1114,10 +1177,11 @@ function place(){lab.innerHTML='';for(const k in TOP){const[x,y]=px(L[k]||[0,0])
 function show(){lab.querySelectorAll('span').forEach(e=>e.classList.toggle('on',step===1))}
 const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){step=+e.target.dataset.s;show();draw()}}),{rootMargin:'-50% 0px -50% 0px'});
 document.querySelectorAll('.mstep').forEach(el=>mio.observe(el));
-cv.addEventListener('mousemove',e=>{const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=-1,bd=36;
+function hit(e){const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=-1,bd=matchMedia('(hover:none)').matches?196:36;
  for(let i=0;i<P.length;i++){if(step>0&&!style(P[i]))continue;const[x,y]=px(P[i]),d=(x-mx)**2+(y-my)**2;if(d<bd){bd=d;best=i}}
  if(best<0){tip.style.display='none';return}const g=['Human','Highest-rated human','Lowest-rated human','ChatGPT','Claude'][P[best][2]];
- tip.innerHTML='<b>'+g+'</b><br>“'+C[best].replace(/</g,'&lt;')+'”';tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-300)+'px';tip.style.top=(e.clientY+14)+'px'});
+ tip.innerHTML='<b>'+g+'</b><br>“'+C[best].replace(/</g,'&lt;')+'”';tip.style.display='block';const tw=Math.min(280,innerWidth-24);tip.style.maxWidth=tw+'px';tip.style.left=Math.max(12,Math.min(e.clientX+14,innerWidth-tw-12))+'px';tip.style.top=(e.clientY+14)+'px'}
+cv.addEventListener('mousemove',hit);cv.addEventListener('click',hit);addEventListener('scroll',()=>{if(matchMedia('(hover:none)').matches)tip.style.display='none'},{passive:true});
 cv.addEventListener('mouseleave',()=>tip.style.display='none');
 fetch('data/caption_map.json').then(r=>r.json()).then(j=>{P=j.pts;C=j.caps;L=j.labels;size();timeline(j.timeline)});
 addEventListener('resize',size);
